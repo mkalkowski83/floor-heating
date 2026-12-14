@@ -25,10 +25,25 @@ Eksport schematu KiCad (arkusz A3, jeden moduł przy rozdzielaczu):
 | J2–J9 | Zacisk 2-pin | ZAW1–ZAW8. Pin 1 (lewa) = faza z NO, pin 2 (prawa) = kabel do listwy N |
 | J10 | Zacisk 2-pin | Pompa, rezerwa. Pin 1 = faza z NO, pin 2 = kabel do listwy N |
 | J11 | Zacisk 2-pin | Suchy styk RT kotła. Pin 1 = NO, pin 2 = COM. Bez 230 V |
-| J12–J19 | Zacisk śrubowy listwy N | Po jednym na zawór. Pin 1 = kabel do pinu 2 ZAW1–ZAW8, pin 2 = wspólna linia `N_OBC` |
-| J20 | Zacisk śrubowy listwy N | Pin 1 = kabel do pinu 2 pompy, pin 2 = ta sama linia `N_OBC` |
-| J21–J28 | Zacisk śrubowy listwy L | Po jednym na kanał K1–K8. Pin 1 = kabel na COM przekaźnika, pin 2 = wspólna linia `L_OBC` |
-| J29 | Zacisk śrubowy listwy L | Pin 1 = kabel na COM pompy (K9), pin 2 = ta sama linia `L_OBC` |
+| J12–J19 | Zacisk śrubowy listwy N, płytka AC | Po jednym na zawór. Pin 1 = kabel do pinu 2 ZAW1–ZAW8, pin 2 = wspólna linia `N_OBC` |
+| J20 | Zacisk śrubowy listwy N, płytka AC | Pin 1 = kabel do pinu 2 pompy, pin 2 = ta sama linia `N_OBC` |
+| J21–J28 | Zacisk śrubowy listwy L, płytka AC | Po jednym na kanał K1–K8. Pin 1 = kabel na COM przekaźnika, pin 2 = wspólna linia `L_OBC` |
+| J29 | Zacisk śrubowy listwy L, płytka AC | Pin 1 = kabel na COM pompy (K9), pin 2 = ta sama linia `L_OBC` |
+
+## Podział na płytki
+
+Całe 230 V i HLK są na jednej płytce AC. Logika (ESP, przekaźniki, 1-Wire) jest na drugiej. Odstępy sieciowe obowiązują tylko na płytce AC.
+
+| Płytka | Elementy |
+|---|---|
+| AC (230 V) | J1, F1, F2, MOV, PS1 (HLK-10M05), C1, D1 + R2, zacisk wyjściowy +5 V/GND, listwy L i N (J12–J29) |
+| Logika (niskie napięcie) | U1 (ESP32), U2, U3, C2, R1, U4, U5, zaciski 2-pin J2–J11 |
+
+Połączenia między płytkami:
+
+- `+5V` i `GND` z zacisku wyjściowego AC do ESP i przekaźników.
+- `L_OBC`: 9 kabli z listwy L (J21–J29) na COM przekaźników K1–K9.
+- Styki NO przekaźników na zaciskach 2-pin J2–J10 i dalej do siłowników i pompy. Kabel neutralny z listwy N (J12–J20) do zacisku 2-pin siłownika.
 
 ## Sieci
 
