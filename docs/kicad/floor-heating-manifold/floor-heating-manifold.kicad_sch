@@ -9219,4 +9219,40 @@
 		)
 	)
 	(embedded_fonts no)
+	(text "PLYTKA AC 230 V: HLK, F1, F2, J1, listwy L/N"
+		(exclude_from_sim no)
+		(at 15 6 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "e99f8394-1d41-4a9e-bfd8-7e7ddc8432ac")
+	)
+	(text "PLYTKA AC: listwy L/N"
+		(exclude_from_sim no)
+		(at 386 80 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "f23858e6-dbca-4c7f-82ba-c9d05b5ea451")
+	)
+	(text "PLYTKA LOGIKI: ESP, przekazniki, 1-Wire"
+		(exclude_from_sim no)
+		(at 240 88 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "fb920731-2243-429a-bdaa-e45e774bb551")
+	)
 )

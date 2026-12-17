@@ -27,10 +27,49 @@ Eksport schematu KiCad (arkusz A3, jeden moduł przy rozdzielaczu):
 | J2–J9 | Zacisk 2-pin | ZAW1–ZAW8. Pin 1 (lewa) = faza z NO, pin 2 (prawa) = kabel do listwy N |
 | J10 | Zacisk 2-pin | Pompa, rezerwa. Pin 1 = faza z NO, pin 2 = kabel do listwy N |
 | J11 | Zacisk 2-pin | Suchy styk RT kotła. Pin 1 = NO, pin 2 = COM. Bez 230 V |
-| J12–J19 | Zacisk śrubowy listwy N | Po jednym na zawór. Pin 1 = kabel do pinu 2 ZAW1–ZAW8, pin 2 = wspólna linia `N_OBC` |
-| J20 | Zacisk śrubowy listwy N | Pin 1 = kabel do pinu 2 pompy, pin 2 = ta sama linia `N_OBC` |
-| J21–J28 | Zacisk śrubowy listwy L | Po jednym na kanał K1–K8. Pin 1 = kabel na COM przekaźnika, pin 2 = wspólna linia `L_OBC` |
-| J29 | Zacisk śrubowy listwy L | Pin 1 = kabel na COM pompy (K9), pin 2 = ta sama linia `L_OBC` |
+| J12–J19 | Zacisk śrubowy listwy N, płytka AC | Po jednym na zawór. Pin 1 = kabel do pinu 2 ZAW1–ZAW8, pin 2 = wspólna linia `N_OBC` |
+| J20 | Zacisk śrubowy listwy N, płytka AC | Pin 1 = kabel do pinu 2 pompy, pin 2 = ta sama linia `N_OBC` |
+| J21–J28 | Zacisk śrubowy listwy L, płytka AC | Po jednym na kanał K1–K8. Pin 1 = kabel na COM przekaźnika, pin 2 = wspólna linia `L_OBC` |
+| J29 | Zacisk śrubowy listwy L, płytka AC | Pin 1 = kabel na COM pompy (K9), pin 2 = ta sama linia `L_OBC` |
+
+## Podział na płytki
+
+Całe 230 V i HLK są na jednej płytce AC. Logika (ESP, przekaźniki, 1-Wire) jest na drugiej. Odstępy sieciowe obowiązują tylko na płytce AC.
+
+| Płytka | Elementy |
+|---|---|
+| AC (230 V) | J1, F1, F2, MOV, PS1 (HLK-10M05), C1, D1 + R2, zacisk wyjściowy +5 V/GND, listwy L i N (J12–J29) |
+| Logika (niskie napięcie) | U1 (ESP32), U2, U3, C2, R1, U4, U5, zaciski 2-pin J2–J11 |
+
+Połączenia między płytkami:
+
+- `+5V` i `GND` z zacisku wyjściowego AC do ESP i przekaźników.
+- `L_OBC`: 9 kabli z listwy L (J21–J29) na COM przekaźników K1–K9.
+- Styki NO przekaźników na zaciskach 2-pin J2–J10 i dalej do siłowników i pompy. Kabel neutralny z listwy N (J12–J20) do zacisku 2-pin siłownika.
+
+## Przewody
+
+Typ dla 230 V: linka H07V-K (450/750 V), zakończona tulejkami na zaciskach śrubowych. Kolory przewodów zgodne z normą, a nie z kolorami schematu:
+
+| Obwód | Przekrój | Kolor | Uwagi |
+|---|---|---|---|
+| Wejście J1: L i N z rozdzielnicy | 1,5 mm² | brązowy / niebieski | Zabezpieczone RCBO w rozdzielnicy |
+| PE z rozdzielnicy do płyty montażowej | 1,5 mm² | żółto-zielony | Płyta metalowa, bez połączenia z `GND` ani `N` |
+| `AC/L`: F1 do wejścia HLK | 0,75 mm² | brązowy | Tor HLK, zabezpieczony T1A |
+| `N_OBC`: J1 do listwy N (J12–J20) | 1,5 mm² | niebieski | Neutral obciążeń |
+| `L_OBC`: F2 do listwy L (J21–J29) | 1,5 mm² | brązowy | Wspólna szyna, zabezpieczona T2A |
+| Kable z listwy N do zaworów i pompy (pin 2 J2–J10) | 0,75 mm² | niebieski | Pompa J10: 1,5 mm² |
+| Kable z listwy L na COM K1–K9 | 0,75 mm² | brązowy | Pompa K9: 1,5 mm² |
+| Zaciski NO przekaźników do J2–J10 | 0,75 mm² | brązowy | Pin 1 zacisku 2-pin |
+| `+5V` i `GND` z płytki AC do ESP i przekaźników | 0,75 mm² | czerwony / czarny | Przewody niskiego napięcia |
+| RT: suchy styk J11 | 0,5 mm² | dowolny, inny niż 230 V | Bez napięcia sieci |
+| DS18B20: `+3V3`, `GND`, `DQ` | 0,5 mm², 3 żyły | czerwony / czarny / zielony | Długość 1–2 m, skrętka lub ekran |
+
+Zasady:
+
+- Nie łączyć `GND` z `N` ani z `PE`.
+- Płyta montażowa jest metalowa i musi być podłączona do PE. Dystanse pod płytki logiki muszą być nylonowe.
+- Kolory na schemacie (oliwkowy, niebieski, czarny, czerwony) służą tylko do czytelności. W instalacji stosuj normowe.
 
 ## Sieci
 
