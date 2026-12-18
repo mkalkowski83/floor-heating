@@ -1,5 +1,7 @@
 # Schemat — moduł góra
 
+**Polski** · [English](README-schematic.en.md)
+
 Eksport schematu KiCad (arkusz A3, jeden moduł przy rozdzielaczu):
 
 [floor-heating-manifold.pdf](floor-heating-manifold.pdf)

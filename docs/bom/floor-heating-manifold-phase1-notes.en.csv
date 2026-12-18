@@ -1,0 +1,7 @@
+Notes
+Boiler: Vaillant ecoTEC plus VC 15CS/1-5 + eBUS system controller + ebusd
+Heat demand: eBUS from HA (primary) + module contact to enable central heating — NOT Burner off
+Pump: reserve the relay channel only in phase 1
+Temperature: two surface-mounted DS18B20 sensors; option A = immersion pockets
+Network: Wi-Fi on the IoT network without WAN access
+Google Sheets: File → Import → Upload → select the BOM CSV (delimiter: comma)

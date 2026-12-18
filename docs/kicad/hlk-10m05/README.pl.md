@@ -1,5 +1,7 @@
 # HLK-10M05 — zasilacz 5 V i listwy śrubowe L/N, rewizja B
 
+**Polski** · [English](README.en.md)
+
 [Projekt KiCad](hlk-10m05.kicad_pro) · [Schemat PDF](hlk-10m05.pdf) · [Przymiarka A4 w skali 1:1](hlk-10m05-1to1.pdf)
 
 Płytka AC ze [schematu sterownika](../../README-schemat.pl.md). Z J1 faza rozchodzi się na dwa niezależnie zabezpieczone tory: **F1 → HLK → J30 (5 V DC)** oraz **F2 → J21 (230 V AC)**. J12 rozdziela neutralny z J1. ESP, moduły przekaźników i zaciski odbiorników J2–J11 pozostają poza tą PCB. Obciążalność HLK to 2 A łącznie z diodą D1, z uwzględnieniem ograniczeń temperaturowych producenta.
@@ -88,3 +90,5 @@ kicad-cli pcb drc --schematic-parity --all-track-errors --exit-code-violations -
 kicad-cli sch export pdf -o hlk-10m05.pdf hlk-10m05.kicad_sch
 kicad-cli pcb export pdf --mode-single --layers F.Silkscreen,F.Mask,Edge.Cuts,User.Drawings --scale 1 --black-and-white -o hlk-10m05-1to1.pdf hlk-10m05.kicad_pcb
 ```
+
+Angielskie PDF-y obu projektów odtworzysz poleceniem `python3 ../export_english.py`. Skrypt tłumaczy opisy na kopiach tymczasowych i nie zmienia oznaczeń na fizycznej płytce.
