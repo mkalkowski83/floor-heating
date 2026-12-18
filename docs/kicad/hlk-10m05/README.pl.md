@@ -1,4 +1,4 @@
-# HLK-10M05 — zasilacz 5 V i listwy śrubowe L/N, rewizja C
+# HLK-10M05 — zasilacz 5 V i listwy śrubowe L/N, rewizja D
 
 **Polski** · [English](README.en.md)
 
@@ -8,7 +8,7 @@ Płytka AC ze [schematu sterownika](../../README-schemat.pl.md). Z J1 faza rozch
 
 **Prototyp do weryfikacji, nie projekt dopuszczony do pracy z siecią.** Przed produkcją i uruchomieniem osoba z odpowiednimi kwalifikacjami powinna sprawdzić projekt oraz montaż, w tym izolację, warunki środowiskowe, dobór i zdolność wyłączania F1 i F2, zabezpieczenie termiczne MOV, osłony, odciążenie przewodów i ochronę przeciwporażeniową obudowy. ERC/DRC nie zastępują tych sprawdzeń ani testów elektrycznych. Nie podłączać otwartej płytki do sieci.
 
-## Parametry produkcyjne PCB — rewizja C
+## Parametry produkcyjne PCB — rewizja D
 
 | Parametr | Wartość |
 |---|---|
@@ -29,11 +29,11 @@ Liczbę płytek i termin realizacji ustal osobno dla każdego zamówienia.
 
 Wszystkie warianty zawierają te same pliki Gerber X2: miedź i soldermaskę po obu stronach, górny nadruk oraz obrys. Wybierz jeden zestaw zależnie od wymaganych formatów:
 
-- [Gerbery i wiercenia (ZIP)](fabrication/hlk-10m05-C-gerber-drill.zip) — dwa pliki Excellon w mm, osobno dla PTH i NPTH.
-- [Gerbery, wiercenia i źródło KiCad (ZIP)](fabrication/hlk-10m05-C-gerber-drill-kicad.zip) — ten sam zestaw z dodatkowym plikiem `.kicad_pcb`.
-- [Same Gerbery (ZIP)](fabrication/hlk-10m05-C-gerber.zip) oraz [osobny plik wierceń (DRL)](fabrication/hlk-10m05-C.drl) — jeden plik Excellon w mm zawierający zarówno PTH, jak i NPTH.
+- [Gerbery i wiercenia (ZIP)](fabrication/hlk-10m05-D-gerber-drill.zip) — dwa pliki Excellon w mm, osobno dla PTH i NPTH.
+- [Gerbery, wiercenia i źródło KiCad (ZIP)](fabrication/hlk-10m05-D-gerber-drill-kicad.zip) — ten sam zestaw z dodatkowym plikiem `.kicad_pcb`.
+- [Same Gerbery (ZIP)](fabrication/hlk-10m05-D-gerber.zip) oraz [osobny plik wierceń (DRL)](fabrication/hlk-10m05-D.drl) — jeden plik Excellon w mm zawierający zarówno PTH, jak i NPTH.
 
-Używaj razem wyłącznie plików rewizji C. W podglądzie sprawdź nadruk `REV C`, po dwa otwory na każdą oprawkę i cztery niemetalizowane otwory M3. Po zmianie PCB wygeneruj wszystkie warianty ponownie.
+Używaj razem wyłącznie plików rewizji D. W podglądzie sprawdź nadruk `REV D`, raster J30 **2,50 mm** (w rewizji C: 5,08 mm), po dwa otwory na każdą oprawkę i cztery niemetalizowane otwory M3. Po zmianie PCB wygeneruj wszystkie warianty ponownie.
 
 ## Listwy obciążeń 230 V
 
@@ -56,7 +56,7 @@ Patrz od strony elementów, z wejściem J1 po lewej:
 - **J1:** góra 1 = L, dół 2 = N. F1 jest w torze L. RV1 jest równolegle do wejścia PS1, **za** F1.
 - **F2 u góry (T2A), F1 poniżej (T1A).** Oprawki leżą poziomo. Ich osie są oddalone o 12 mm, co daje nominalnie 3 mm między osłonami. Przymierz obie osłony i sprawdź dostęp przy zamontowanych przewodach. Otwarta oprawka PTF/15 ma stopień ochrony IP00. Osłona nie zastępuje obudowy. Przed wymianą wkładki odłącz zasilanie całego urządzenia i potwierdź brak napięcia.
 - **PS1:** po lewej 1 = AC/L i 2 = AC/N; po prawej **góra 3 = −Vo (GND), dół 4 = +Vo (+5 V)**. To numeracja z [rysunku Hi-Link, ostatnia strona, TOP](https://agelectronica.lat/pdfs/textos/H/HLK-10M05.PDF). Symbol `floor-heat:HLK_10M05` w projekcie całego sterownika ma odwrotną numerację wyjść. Nie przenosić go na tę PCB.
-- **J30:** góra 2 = GND, dół 1 = +5 V. Nie mostkować GND z N ani PE. Nie podawać równolegle zasilania z USB.
+- **J30:** góra 2 = GND (czarny), dół 1 = +5 V (czerwony). Wtyczkę wsuwa się prostopadle do PCB. Zostaw nad nią miejsce na przewody i wypięcie. Przed podłączeniem sprawdź miernikiem polaryzację odłączonej wiązki, także gotowej. Nie mostkować GND z N ani PE. Nie podawać równolegle zasilania z USB.
 - **D1:** pole kwadratowe 1 = katoda (K, GND), 2 = anoda (A, przez R2 do +5 V). Tutaj użyto `Device:LED`, nie symbolu z projektu sterownika. C3: plus w dół, pasek minusa w górę. C1 jest niepolarny.
 
 Wydrukuj przymiarkę **bez dopasowania do strony**. Sprawdź linijką szerokość 130 mm, a następnie przyłóż rzeczywiste elementy. W szczególności sprawdź opis na module, rozstaw nóg PS1, zaciski, oprawki i wyprowadzenia warystora. Nie zakładaj zgodności wersji `-ZJ` ani modułu o innym rastrze.
@@ -73,7 +73,8 @@ Wydrukuj przymiarkę **bez dopasowania do strony**. Sprawdź linijką szerokoś�
 | C1 | Ceramiczny osiowy 100 nF / 50 V | 10 mm, korpus do 5,1 × Ø3,1 mm, wyłącznie po stronie DC |
 | C3 | Elektrolityczny 220 µF / 25 V | Ø10 mm, rozstaw 5 mm; dodatkowa filtracja wyjścia. C2 w sterowniku pozostaje przy ESP |
 | R2, D1 | 1 kΩ / 0,25 W i czerwona LED Ø3 mm | R2 osiowy 10,16 mm, D1 2,54 mm; wskaźnik napięcia, nie pomiar jego wartości |
-| J30 | Phoenix Contact MKDS 1,5/2-5,08, 2P | 5,08 mm, wyjście przewodów w prawo |
+| J30 | [JST-XH B2B-XH-A](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf), 2P | Pionowe THT bez kołka, raster 2,50 mm, dwa otwory Ø1,0 mm, szerokość 7,4 mm |
+| Wiązka J30 | 1 × XHP-2, 2 × SXH-001T-P0.6N | Linka AWG22 (0,33 mm²), średnica izolacji 1,3–1,9 mm. Złącze JST: 3 A z AWG22; limit zasilacza pozostaje 2 A łącznie z D1 |
 
 Wartości F1 i RV1 przyjęto według tabel w [karcie Hi-Link V2.0, rozdz. 5 i 8](https://manuals.plus/m/ed15d335b4c8a62cc636578c5012878cceebac918034cf12f70a3d9dac4b3176.pdf). Starsze wydania różnią się m.in. zaleceniem dla bezpiecznika. Sprawdź wydanie właściwe dla posiadanego modułu. Wariant podstawowy nie zawiera filtra EMC z kondensatorem X2 i dławikiem wspólnym z aplikacji producenta. Nie zakładać zgodności EMC bez weryfikacji kompletnego urządzenia.
 

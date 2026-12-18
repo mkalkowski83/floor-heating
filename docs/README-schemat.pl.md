@@ -36,18 +36,18 @@ Eksport schematu KiCad (arkusz A3, jeden moduł przy rozdzielaczu):
 
 ## Podział na płytki
 
-[PCB HLK-10M05, rewizja C](kicad/hlk-10m05/README.pl.md) łączy zasilacz i rozdział L/N. Pola J12–J20 odpowiadają pinom 1–9 listwy J12 na PCB, a J21–J29 pinom 1–9 listwy J21. Numerację wyprowadzeń zasilacza przy montażu należy brać z projektu PCB (PS1: 3 = −Vo, 4 = +Vo), nie z symbolu poglądowego sterownika.
+[PCB HLK-10M05, rewizja D](kicad/hlk-10m05/README.pl.md) łączy zasilacz i rozdział L/N. Pola J12–J20 odpowiadają pinom 1–9 listwy J12 na PCB, a J21–J29 pinom 1–9 listwy J21. Numerację wyprowadzeń zasilacza przy montażu należy brać z projektu PCB (PS1: 3 = −Vo, 4 = +Vo), nie z symbolu poglądowego sterownika.
 
 **230 V występuje także na stykach przekaźników K1–K9 i zaciskach J2–J10.** Oddzielić je i ich okablowanie od ESP, 1-Wire oraz RT kotła. Wyjęcie F1 nie odłącza listwy L.
 
 | Płytka | Elementy |
 |---|---|
-| AC (230 V) | J1, F1, F2, MOV, PS1 (HLK-10M05), C1, D1 + R2, zacisk wyjściowy +5 V/GND, listwy L i N (J12–J29) |
+| AC (230 V) | J1, F1, F2, MOV, PS1 (HLK-10M05), C1, D1 + R2, złącze J30 (+5 V/GND), listwy L i N (J12–J29) |
 | Sterownik i moduły przekaźników (również 230 V) | U1 (ESP32), U2, U3, C2, R1, U4, U5, zaciski 2-pin J2–J11 |
 
 Połączenia między płytkami:
 
-- `+5V` i `GND` z zacisku wyjściowego AC do ESP i przekaźników.
+- Z J30 na płytce AC do ESP i przekaźników: pin 1 = `+5V`, pin 2 = `GND`.
 - `L_OBC`: 9 kabli z listwy L (J21–J29) na COM przekaźników K1–K9.
 - Styki NO przekaźników na zaciskach 2-pin J2–J10 i dalej do siłowników i pompy. Kabel neutralny z listwy N (J12–J20) do zacisku 2-pin siłownika.
 
@@ -65,7 +65,7 @@ Typ dla 230 V: linka H07V-K (450/750 V), zakończona tulejkami na zaciskach śru
 | Kable z listwy N do zaworów i pompy (pin 2 J2–J10) | 0,75 mm² | niebieski | Pompa J10: 1,5 mm² |
 | Kable z listwy L na COM K1–K9 | 0,75 mm² | brązowy | Pompa K9: 1,5 mm² |
 | Zaciski NO przekaźników do J2–J10 | 0,75 mm² | brązowy | Pin 1 zacisku 2-pin |
-| `+5V` i `GND` z płytki AC do ESP i przekaźników | 0,75 mm² | czerwony / czarny | Przewody niskiego napięcia |
+| `+5V` i `GND` z J30 do ESP i przekaźników | AWG22 (0,33 mm²) | czerwony / czarny | JST-XH 2,50 mm, wtyczka XHP-2, dwa styki SXH-001T-P0.6N |
 | RT: suchy styk J11 | 0,5 mm² | dowolny, inny niż 230 V | Bez napięcia sieci |
 | DS18B20: `+3V3`, `GND`, `DQ` | 0,5 mm², 3 żyły | czerwony / czarny / zielony | Długość 1–2 m, skrętka lub ekran |
 

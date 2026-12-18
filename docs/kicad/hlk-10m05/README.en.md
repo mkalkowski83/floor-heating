@@ -1,4 +1,4 @@
-# HLK-10M05 — 5 V supply and L/N screw terminals, revision C
+# HLK-10M05 — 5 V supply and L/N screw terminals, revision D
 
 [Polski](README.pl.md) · **English**
 
@@ -8,7 +8,7 @@ This is the AC board in the [controller wiring diagram](../../README-schematic.e
 
 **This prototype has not been approved for mains use.** Before fabrication and commissioning, have a qualified person review the design and assembly. Check insulation, environmental conditions, fuse ratings and breaking capacity, MOV thermal protection, covers, cable strain relief and protection against electric shock. ERC and DRC do not replace these checks or electrical tests. Never energise an exposed board from the mains.
 
-## PCB fabrication specifications — revision C
+## PCB fabrication specifications — revision D
 
 | Parameter | Specification |
 |---|---|
@@ -29,11 +29,11 @@ Specify the quantity and lead time separately for each order.
 
 All options use the same Gerber X2 files: copper and solder mask on both sides, top silkscreen and board outline. Choose one set:
 
-- [Gerbers and drills (ZIP)](fabrication/hlk-10m05-C-gerber-drill.zip) — separate metric Excellon files for PTH and NPTH.
-- [Gerbers, drills and KiCad source (ZIP)](fabrication/hlk-10m05-C-gerber-drill-kicad.zip) — the same set plus the `.kicad_pcb` file.
-- [Gerbers only (ZIP)](fabrication/hlk-10m05-C-gerber.zip) and [separate drill file (DRL)](fabrication/hlk-10m05-C.drl) — one metric Excellon file containing both PTH and NPTH.
+- [Gerbers and drills (ZIP)](fabrication/hlk-10m05-D-gerber-drill.zip) — separate metric Excellon files for PTH and NPTH.
+- [Gerbers, drills and KiCad source (ZIP)](fabrication/hlk-10m05-D-gerber-drill-kicad.zip) — the same set plus the `.kicad_pcb` file.
+- [Gerbers only (ZIP)](fabrication/hlk-10m05-D-gerber.zip) and [separate drill file (DRL)](fabrication/hlk-10m05-D.drl) — one metric Excellon file containing both PTH and NPTH.
 
-Use only revision C files together. Check the `REV C` silkscreen, two holes per fuse holder and four non-plated M3 holes in the fabrication preview. Regenerate all sets after changing the board.
+Use only revision D files together. Check the `REV D` silkscreen, **2.50 mm** pitch at J30 (5.08 mm in revision C), two holes per fuse holder and four non-plated M3 holes in the fabrication preview. Regenerate all sets after changing the board.
 
 ## 230 V load terminals
 
@@ -58,7 +58,7 @@ View the component side with J1 on the left:
 - **J1:** top pin 1 = L, bottom pin 2 = N. F1 is in the live conductor. RV1 is across the PS1 input **after** F1.
 - **F2 at the top (T2A), F1 below (T1A).** Both holders are horizontal. Their centrelines are 12 mm apart, leaving a nominal 3 mm between covers. Test-fit both covers and check access with wiring in place. The open PTF/15 holder is rated IP00. A cover does not replace the enclosure. Isolate the entire unit and verify the absence of voltage before replacing a fuse.
 - **PS1:** left pins 1 = AC/L and 2 = AC/N; right **top pin 3 = −Vo (GND), bottom pin 4 = +Vo (+5 V)**. See the [Hi-Link drawing, last page, TOP](https://agelectronica.lat/pdfs/textos/H/HLK-10M05.PDF). The `floor-heat:HLK_10M05` symbol in the controller overview reverses the output pin numbers. Do not reuse it on this PCB.
-- **J30:** top pin 2 = GND, bottom pin 1 = +5 V. Do not bridge GND to N or PE, or power the controller from USB and the HLK at the same time.
+- **J30:** top pin 2 = GND (black), bottom pin 1 = +5 V (red). The plug mates perpendicular to the PCB. Leave room above it for wiring and removal. Check the disconnected harness pinout with a meter, even for a prewired plug. Do not bridge GND to N or PE, or power the controller from USB and the HLK at the same time.
 - **D1:** square pad 1 = cathode (K, GND), pad 2 = anode (A, through R2 to +5 V). This board uses `Device:LED`, not the symbol in the controller overview. C3: positive lead at the bottom, negative stripe at the top. C1 is non-polarised.
 
 Print the fit check at **100% without fitting to the page**. Confirm the 130 mm width with a ruler before placing the actual parts on the printout. Check the module markings, PS1 pin spacing, terminal blocks, fuse holders and varistor leads. Do not assume a `-ZJ` variant or a module with different pin spacing will fit.
@@ -75,7 +75,8 @@ Print the fit check at **100% without fitting to the page**. Confirm the 130 mm 
 | C1 | Axial ceramic, 100 nF / 50 V | 10 mm pitch, body up to 5.1 × Ø3.1 mm, DC side only |
 | C3 | Electrolytic, 220 µF / 25 V | Ø10 mm, 5 mm pitch; additional output filtering. C2 stays next to the ESP |
 | R2, D1 | 1 kΩ / 0.25 W and red Ø3 mm LED | Axial R2, 10.16 mm pitch; D1, 2.54 mm pitch. Indicates power, not its exact voltage |
-| J30 | Phoenix Contact MKDS 1,5/2-5,08, 2 poles | 5.08 mm pitch, wire entry from the right |
+| J30 | [JST-XH B2B-XH-A](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf), 2 poles | Vertical through-hole header without boss, 2.50 mm pitch, two Ø1.0 mm holes, 7.4 mm wide |
+| J30 harness | 1 × XHP-2, 2 × SXH-001T-P0.6N | Stranded AWG22 (0.33 mm²), insulation OD 1.3–1.9 mm. JST rating: 3 A with AWG22; supply limit remains 2 A including D1 |
 
 F1 and RV1 follow the tables in [Hi-Link V2.0, sections 5 and 8](https://manuals.plus/m/ed15d335b4c8a62cc636578c5012878cceebac918034cf12f70a3d9dac4b3176.pdf). Earlier editions differ, including the fuse recommendation. Check the edition for your module. The basic board omits the X2 capacitor and common-mode choke from the manufacturer's EMC filter example. Verify EMC on the complete device.
 

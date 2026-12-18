@@ -34,18 +34,18 @@ The diagram shows one manifold controller. The downstairs module uses the same c
 
 ## Board layout and interconnections
 
-The [revision C HLK-10M05 board](kicad/hlk-10m05/README.en.md) combines the power supply and L/N distribution. Individual terminals J12–J20 in this diagram correspond to pins 1–9 of PCB connector J12. J21–J29 correspond to pins 1–9 of PCB connector J21. **For assembly, use the PCB's PS1 numbering (3 = −Vo, 4 = +Vo)**, not the reversed pin numbers in the controller overview.
+The [revision D HLK-10M05 board](kicad/hlk-10m05/README.en.md) combines the power supply and L/N distribution. Individual terminals J12–J20 in this diagram correspond to pins 1–9 of PCB connector J12. J21–J29 correspond to pins 1–9 of PCB connector J21. **For assembly, use the PCB's PS1 numbering (3 = −Vo, 4 = +Vo)**, not the reversed pin numbers in the controller overview.
 
 **Relay contacts K1–K9 and load terminals J2–J10 also carry 230 V.** Keep them and their wiring separate from the ESP, 1-Wire bus and boiler RT circuit. Removing F1 does not isolate the live terminal block.
 
 | Board | Parts |
 |---|---|
-| AC (230 V) | J1, F1, F2, MOV, PS1 (HLK-10M05), C1, D1 + R2, +5 V/GND output, L and N blocks (J12–J29) |
+| AC (230 V) | J1, F1, F2, MOV, PS1 (HLK-10M05), C1, D1 + R2, J30 (+5 V/GND), L and N blocks (J12–J29) |
 | Controller and relay modules (also 230 V) | U1 (ESP32), U2, U3, C2, R1, U4, U5 and 2-pole terminals J2–J11 |
 
 Connections between boards:
 
-- `+5V` and `GND` from the AC board output to the ESP and relay modules.
+- From J30 on the AC board to the ESP and relay modules: pin 1 = `+5V`, pin 2 = `GND`.
 - `L_OBC`: nine wires from the L block (J21–J29) to COM on K1–K9.
 - Relay NO contacts to pin 1 of J2–J10 and then to the actuators and pump. Neutral from J12–J20 to pin 2 of each corresponding load terminal.
 
@@ -63,7 +63,7 @@ For 230 V wiring, the design specifies stranded H07V-K (450/750 V) with ferrules
 | N block to valves and pump (pin 2 of J2–J10) | 0.75 mm² | Blue | Pump J10: 1.5 mm² |
 | L block to COM on K1–K9 | 0.75 mm² | Brown | Pump K9: 1.5 mm² |
 | Relay NO contacts to J2–J10 | 0.75 mm² | Brown | Pin 1 of the 2-pole terminal |
-| `+5V` and `GND` from AC board to ESP and relays | 0.75 mm² | Red / black | Low-voltage wiring |
+| `+5V` and `GND` from J30 to ESP and relays | AWG22 (0.33 mm²) | Red / black | JST-XH 2.50 mm, XHP-2 housing, two SXH-001T-P0.6N contacts |
 | RT: J11 dry contact | 0.5 mm² | Distinct from mains colours | No mains voltage |
 | DS18B20: `+3V3`, `GND`, `DQ` | 0.5 mm², 3 cores | Red / black / green | 1–2 m, twisted pair or screened cable |
 

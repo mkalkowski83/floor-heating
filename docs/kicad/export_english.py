@@ -58,7 +58,7 @@ HLK_TEXT = {
 
 # Translate only the drawing notes. The silkscreen must match the physical PCB.
 FIT_TEXT = {
-    "HLK-10M05   /   C      •      PRZYMIARKA  1:1": "HLK-10M05   /   C      •      FIT CHECK  1:1",
+    "HLK-10M05   /   D      •      PRZYMIARKA  1:1": "HLK-10M05   /   D      •      FIT CHECK  1:1",
     "Druk A4 w skali 100%   |   widok od strony elementów": "Print A4 at 100%   |   component side",
     "4 × M3   /   otwory Ø3,2 mm   /   rozstaw 120 × 80 mm":
         "4 × M3   /   Ø3.2 mm holes   /   120 × 80 mm spacing",
