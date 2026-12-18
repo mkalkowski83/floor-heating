@@ -6,6 +6,15 @@ Płytka AC ze [schematu sterownika](../../README-schemat.pl.md). Z J1 faza rozch
 
 **Prototyp do weryfikacji, nie projekt dopuszczony do pracy z siecią.** Przed produkcją i uruchomieniem osoba z odpowiednimi kwalifikacjami powinna sprawdzić projekt oraz montaż, w tym izolację, warunki środowiskowe, dobór i zdolność wyłączania F1 i F2, zabezpieczenie termiczne MOV, osłony, odciążenie przewodów i ochronę przeciwporażeniową obudowy. ERC/DRC nie zastępują tych sprawdzeń ani testów elektrycznych. Nie podłączać otwartej płytki do sieci.
 
+## Pliki do wyceny PCB — rewizja B
+
+Wybierz jeden wariant zależnie od formularza producenta:
+
+- **Jedno pole:** [kompletny ZIP](wycena/hlk-10m05-B-gerber-drill.zip). Zawiera sześć plików Gerber X2 (miedź i maska po obu stronach, nadruk górny, obrys) oraz dwa pliki Excellon w mm: 40 otworów metalizowanych (PTH) i 12 niemetalizowanych (NPTH).
+- **Osobne pola Gerber i wiercenia:** [ZIP tylko z Gerberami](wycena/hlk-10m05-B-gerber.zip) i [wspólny plik Excellon](wycena/hlk-10m05.drl). Nie dołączaj go do kompletnego ZIP-a, bo powieli wiercenia.
+
+Parametry: **130 × 90 mm, FR-4 1,6 mm, 2 warstwy, miedź 35 µm**. W podglądzie producenta sprawdź, czy otwory Ø2,2 mm (8 kołków oprawek) i Ø3,2 mm (4 mocowania M3) są oznaczone jako niemetalizowane. Po zmianie PCB wygeneruj oba warianty ponownie.
+
 ## Listwy obciążeń 230 V
 
 Każda listwa ma dziewięć śrub połączonych na PCB jedną ścieżką. Nie potrzeba mostków zewnętrznych. Numeracja pojedynczych pól ze schematu sterownika odpowiada pinom dwóch złączy na tej PCB:
