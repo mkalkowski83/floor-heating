@@ -1,0 +1,31 @@
+Do: pcb@unidruk.pl
+Temat: Zapytanie o wycenę prototypu PCB HLK-10M05 rew. B – 130 × 90 mm, 1 szt.
+
+Dzień dobry,
+
+proszę o wycenę jednej płytki prototypowej HLK-10M05 rew. B bez montażu
+elementów, w standardowym terminie realizacji.
+
+Parametry:
+- wymiary po frezowaniu: 130 × 90 mm;
+- laminat FR-4, grubość nominalna 1,6 mm, dwie warstwy miedzi;
+- grubość końcowa miedzi po metalizacji: 35 µm na każdej stronie;
+- zielona soldermaska po obu stronach, biały opis tylko od strony elementów;
+- pokrycie padów: HASL bezołowiowy;
+- 40 otworów metalizowanych (PTH) i 12 niemetalizowanych (NPTH:
+  8 × Ø2,2 mm oraz 4 × Ø3,2 mm);
+- frezowanie po obrysie z pliku .gm1, bez rylcowania;
+- dostawa pojedynczej płytki, bez panelizacji i marginesów technologicznych.
+
+Proszę o potwierdzenie dostępności laminatu 1,6 mm. Jeśli standardowy
+laminat 1,5 mm jest tańszy lub szybciej dostępny, proszę o osobną wycenę
+tego wariantu. Proszę nie zmieniać grubości bez uzgodnienia.
+
+W załączniku przesyłam archiwum ZIP z plikami Gerber, wierceniami Excellon
+(PTH i NPTH osobno, w mm) oraz pomocniczym plikiem źródłowym PCB w KiCad.
+
+Proszę o podanie ceny brutto z uwzględnieniem kosztów przygotowania
+produkcji oraz przewidywanego terminu realizacji. Jest to wyłącznie
+zapytanie ofertowe, nie zamówienie.
+
+Pozdrawiam

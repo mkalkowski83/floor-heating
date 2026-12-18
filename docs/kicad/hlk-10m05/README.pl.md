@@ -8,12 +8,16 @@ Płytka AC ze [schematu sterownika](../../README-schemat.pl.md). Z J1 faza rozch
 
 ## Pliki do wyceny PCB — rewizja B
 
-Wybierz jeden wariant zależnie od formularza producenta:
+**Unidruk:** [treść e-maila do skopiowania](wycena/unidruk.txt) i [jeden załącznik ZIP](wycena/hlk-10m05-B-unidruk.zip) na adres `pcb@unidruk.pl`. ZIP zawiera Gerbery, osobne wiercenia PTH/NPTH i pomocniczo źródło `.kicad_pcb`. Nie dołączaj pozostałych paczek. Przed wysłaniem sprawdź liczbę sztuk i termin (w szkicu: 1 prototyp, termin standardowy) oraz dodaj podpis.
+
+Zgodnie z [instrukcją Unidruku](https://unidruk.pl/index.php/pl/jak-zamawiac) podano **końcową** grubość miedzi po metalizacji. Producent [wymienia 1,5 mm jako standard FR-4](https://unidruk.pl/index.php/pl/technologia), a inne grubości oferuje na życzenie. Zapytanie dotyczy projektowych 1,6 mm; 1,5 mm to jedynie opcja do osobnej wyceny.
+
+**Inni producenci:** wybierz jeden wariant zależnie od formularza:
 
 - **Jedno pole:** [kompletny ZIP](wycena/hlk-10m05-B-gerber-drill.zip). Zawiera sześć plików Gerber X2 (miedź i maska po obu stronach, nadruk górny, obrys) oraz dwa pliki Excellon w mm: 40 otworów metalizowanych (PTH) i 12 niemetalizowanych (NPTH).
 - **Osobne pola Gerber i wiercenia:** [ZIP tylko z Gerberami](wycena/hlk-10m05-B-gerber.zip) i [wspólny plik Excellon](wycena/hlk-10m05.drl). Nie dołączaj go do kompletnego ZIP-a, bo powieli wiercenia.
 
-Parametry: **130 × 90 mm, FR-4 1,6 mm, 2 warstwy, miedź 35 µm**. W podglądzie producenta sprawdź, czy otwory Ø2,2 mm (8 kołków oprawek) i Ø3,2 mm (4 mocowania M3) są oznaczone jako niemetalizowane. Po zmianie PCB wygeneruj oba warianty ponownie.
+Parametry: **130 × 90 mm, FR-4 1,6 mm, 2 warstwy, miedź 35 µm**. W podglądzie producenta sprawdź, czy otwory Ø2,2 mm (8 kołków oprawek) i Ø3,2 mm (4 mocowania M3) są oznaczone jako niemetalizowane. Po zmianie PCB wygeneruj wszystkie warianty ponownie.
 
 ## Listwy obciążeń 230 V
 
