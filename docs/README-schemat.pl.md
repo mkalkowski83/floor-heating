@@ -34,12 +34,14 @@ Eksport schematu KiCad (arkusz A3, jeden moduł przy rozdzielaczu):
 
 ## Podział na płytki
 
-Całe 230 V i HLK są na jednej płytce AC. Logika (ESP, przekaźniki, 1-Wire) jest na drugiej. Odstępy sieciowe obowiązują tylko na płytce AC.
+[PCB HLK-10M05, rewizja B](kicad/hlk-10m05/README.pl.md) łączy zasilacz i rozdział L/N. Pola J12–J20 odpowiadają pinom 1–9 listwy J12 na PCB, a J21–J29 pinom 1–9 listwy J21. Numerację wyprowadzeń zasilacza przy montażu należy brać z projektu PCB (PS1: 3 = −Vo, 4 = +Vo), nie z symbolu poglądowego sterownika.
+
+**230 V występuje także na stykach przekaźników K1–K9 i zaciskach J2–J10.** Oddzielić je i ich okablowanie od ESP, 1-Wire oraz RT kotła. Wyjęcie F1 nie odłącza listwy L.
 
 | Płytka | Elementy |
 |---|---|
 | AC (230 V) | J1, F1, F2, MOV, PS1 (HLK-10M05), C1, D1 + R2, zacisk wyjściowy +5 V/GND, listwy L i N (J12–J29) |
-| Logika (niskie napięcie) | U1 (ESP32), U2, U3, C2, R1, U4, U5, zaciski 2-pin J2–J11 |
+| Sterownik i moduły przekaźników (również 230 V) | U1 (ESP32), U2, U3, C2, R1, U4, U5, zaciski 2-pin J2–J11 |
 
 Połączenia między płytkami:
 

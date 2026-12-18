@@ -2,7 +2,8 @@
 
 (rule "AC: phase, neutral, fused phase"
     (condition "A.hasNetclass('AC') && B.hasNetclass('AC')")
-    (constraint clearance (min 4mm)))
+    (constraint clearance (min 4mm))
+    (constraint creepage (min 4mm)))
 
 (rule "AC to secondary"
     (condition "A.hasNetclass('AC') && B.hasNetclass('DC')")

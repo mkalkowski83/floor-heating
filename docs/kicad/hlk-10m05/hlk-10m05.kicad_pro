@@ -73,6 +73,10 @@
       {
         "netclass": "DC",
         "pattern": "/LED_A"
+      },
+      {
+        "netclass": "AC",
+        "pattern": "/L_OBC"
       }
     ]
   },
