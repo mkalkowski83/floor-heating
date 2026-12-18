@@ -1,5 +1,7 @@
 # KiCad — moduł ogrzewania podłogowego
 
+**Polski** · [English](README.en.md)
+
 Schemat połączeń modułu górnego: ESP32 DevKit V1, HLK-10M05, przekaźniki 8+2 i dwa DS18B20.
 
 Legenda oznaczeń i PDF: [README-schemat.pl.md](../../README-schemat.pl.md).
@@ -12,7 +14,7 @@ Biblioteka: `symbols/floor-heat.kicad_sym`.
 
 ## Połączenia
 
-Płytka AC zawiera HLK-10M05, bezpieczniki, zacisk 230 V oraz listwy L i N (J12–J29). Płytka logiki zawiera ESP, przekaźniki, 1-Wire i zaciski 2-pin J2–J11. Połączenia między płytkami: `+5V`, `GND` i 9 kabli `L_OBC` na COM przekaźników.
+[Płytka AC z HLK-10M05](../hlk-10m05/README.pl.md) zawiera bezpieczniki, zacisk 230 V oraz dwie listwy śrubowe: L po F2 (pola J21–J29) i N (J12–J20). Z nich wychodzi do 9 przewodów na COM K1–K9 oraz do 9 przewodów neutralnych na pin 2 zacisków J2–J10. Styki przekaźników i zaciski odbiorników również pracują z 230 V. K10 i J11 nie są połączone z żadną szyną.
 
 +5 V z HLK-10M05 zasila pin 5V/VIN ESP oraz JD-VCC cewek obu płytek. Zworka JD-VCC–VCC jest zdjęta. Pin VCC przy wejściach IN dostaje 3,3 V z ESP, więc na GPIO nie ma 5 V.
 

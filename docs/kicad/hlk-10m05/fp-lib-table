@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "HLK_Supply")(type "KiCad")(uri "${KIPRJMOD}/HLK_Supply.pretty")(options "")(descr "HLK-10M05: F1, F2 and RV1"))
+)

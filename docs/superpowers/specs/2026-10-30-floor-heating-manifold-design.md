@@ -1,5 +1,7 @@
 # Floor heating manifold control — design
 
+**Polski** · [English](2026-10-30-floor-heating-manifold-design.en.md)
+
 Date: 2026-10-30 · Revised: 2026-10-30 (temp., radio, Vaillant HD/pompa)  
 Repo: `floor-heating` (new) · Prior art: ESPHome + HA (`tank-level`, `GageGateSens`), eBUS kotła  
 BOM (faza 1): [`../../bom/floor-heating-manifold-phase1.xlsx`](../../bom/floor-heating-manifold-phase1.xlsx) (przenieś na Dysk Google wg uznania)  
