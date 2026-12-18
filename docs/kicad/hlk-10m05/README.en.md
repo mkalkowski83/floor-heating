@@ -1,4 +1,4 @@
-# HLK-10M05 — 5 V supply and L/N screw terminals, revision B
+# HLK-10M05 — 5 V supply and L/N screw terminals, revision C
 
 [Polski](README.pl.md) · **English**
 
@@ -8,7 +8,7 @@ This is the AC board in the [controller wiring diagram](../../README-schematic.e
 
 **This prototype has not been approved for mains use.** Before fabrication and commissioning, have a qualified person review the design and assembly. Check insulation, environmental conditions, fuse ratings and breaking capacity, MOV thermal protection, covers, cable strain relief and protection against electric shock. ERC and DRC do not replace these checks or electrical tests. Never energise an exposed board from the mains.
 
-## PCB fabrication specifications — revision B
+## PCB fabrication specifications — revision C
 
 | Parameter | Specification |
 |---|---|
@@ -18,8 +18,8 @@ This is the AC board in the [controller wiring diagram](../../README-schematic.e
 | Copper | Two layers, 35 µm finished thickness on each side after plating |
 | Solder mask and silkscreen | Green mask on both sides, white silkscreen on the component side only |
 | Pad finish | Lead-free HASL |
-| Plated through holes (PTH) | 40 |
-| Non-plated through holes (NPTH) | 12: 8 × Ø2.2 mm for fuse holder locating pins and 4 × Ø3.2 mm for M3 mounting hardware |
+| Plated through holes (PTH) | 40, including 4 × Ø1.5 mm for F1 and F2 |
+| Non-plated through holes (NPTH) | 4 × Ø3.2 mm for M3 mounting hardware |
 | Profiling | Route the outline in the `.gm1` file; no V-scoring |
 | Panelisation | Individual board, no panel or tooling rails |
 
@@ -29,11 +29,11 @@ Specify the quantity and lead time separately for each order.
 
 All options use the same Gerber X2 files: copper and solder mask on both sides, top silkscreen and board outline. Choose one set:
 
-- [Gerbers and drills (ZIP)](fabrication/hlk-10m05-B-gerber-drill.zip) — separate metric Excellon files for PTH and NPTH.
-- [Gerbers, drills and KiCad source (ZIP)](fabrication/hlk-10m05-B-gerber-drill-kicad.zip) — the same set plus the `.kicad_pcb` file.
-- [Gerbers only (ZIP)](fabrication/hlk-10m05-B-gerber.zip) and [separate drill file (DRL)](fabrication/hlk-10m05.drl) — one metric Excellon file containing both PTH and NPTH.
+- [Gerbers and drills (ZIP)](fabrication/hlk-10m05-C-gerber-drill.zip) — separate metric Excellon files for PTH and NPTH.
+- [Gerbers, drills and KiCad source (ZIP)](fabrication/hlk-10m05-C-gerber-drill-kicad.zip) — the same set plus the `.kicad_pcb` file.
+- [Gerbers only (ZIP)](fabrication/hlk-10m05-C-gerber.zip) and [separate drill file (DRL)](fabrication/hlk-10m05-C.drl) — one metric Excellon file containing both PTH and NPTH.
 
-Check that the fabricator's preview shows the Ø2.2 mm and Ø3.2 mm holes as non-plated. Regenerate all sets after changing the board.
+Use only revision C files together. Check the `REV C` silkscreen, two holes per fuse holder and four non-plated M3 holes in the fabrication preview. Regenerate all sets after changing the board.
 
 ## 230 V load terminals
 
@@ -56,6 +56,7 @@ F2 is shared across all channels; its 2 A rating is not per channel. Before usin
 View the component side with J1 on the left:
 
 - **J1:** top pin 1 = L, bottom pin 2 = N. F1 is in the live conductor. RV1 is across the PS1 input **after** F1.
+- **F2 at the top (T2A), F1 below (T1A).** Both holders are horizontal. Their centrelines are 12 mm apart, leaving a nominal 3 mm between covers. Test-fit both covers and check access with wiring in place. The open PTF/15 holder is rated IP00. A cover does not replace the enclosure. Isolate the entire unit and verify the absence of voltage before replacing a fuse.
 - **PS1:** left pins 1 = AC/L and 2 = AC/N; right **top pin 3 = −Vo (GND), bottom pin 4 = +Vo (+5 V)**. See the [Hi-Link drawing, last page, TOP](https://agelectronica.lat/pdfs/textos/H/HLK-10M05.PDF). The `floor-heat:HLK_10M05` symbol in the controller overview reverses the output pin numbers. Do not reuse it on this PCB.
 - **J30:** top pin 2 = GND, bottom pin 1 = +5 V. Do not bridge GND to N or PE, or power the controller from USB and the HLK at the same time.
 - **D1:** square pad 1 = cathode (K, GND), pad 2 = anode (A, through R2 to +5 V). This board uses `Device:LED`, not the symbol in the controller overview. C3: positive lead at the bottom, negative stripe at the top. C1 is non-polarised.
@@ -67,7 +68,7 @@ Print the fit check at **100% without fitting to the page**. Confirm the 130 mm 
 | Reference | Part | Dimensions and notes |
 |---|---|---|
 | J1 | [METZ CONNECT 31171102 / RT13702HBWC](https://media.metz-connect.com/files/171/Data_sheet_311711.PDF), 2 poles | 7.50 mm pitch, wire entry from the left; not 5.08 mm or 7.62 mm |
-| F1, F2 | 2 × [Bulgin FX0456](https://www.bulgin.com/products/pub/media/bulgin/data/Fuseholders.pdf) enclosed vertical holders; F1 T1A and F2 T2A, both 250 V AC | 5 × 20 mm fuses, 10 mm contact spacing, four locating pins per holder; check lid clearance |
+| F1, F2 | 2 × [PTF/15](https://www.stelvio-kontek.com/download/wesk_catalogo_ptf_singole_bassa.pdf#page=12) and 2 × [BS140 cover](https://www.stelvio-kontek.com/download/wesk_catalogo_ptf_singole_bassa.pdf#page=36); 5 × 20 mm fuses, F1 T1A and F2 T2A, both 250 V AC | Two straight leads, 22.6 mm pitch, Ø1.5 mm holes. Footprint including cover: 26.6 × 9 mm |
 | J12, J21 | 2 × [Phoenix Contact MKDS 1,5/9-5,08, part 1715815](https://www.phoenixcontact.com/pl-pl/produkty/zacisk-plytki-drukowanej-nie-wtykowy-mkds-15-9-508-1715815), 9-pole screw terminals | 5.08 mm pitch (not 5.00 mm), Ø1.3 mm holes; check permitted wire size with ferrules |
 | RV1 | [Bourns MOV-10D561K](https://www.bourns.com/docs/product-datasheets/mov10d.pdf), straight leads | 7.5 mm pitch, 3.8 mm offset; not the 14D471K in the general BOM |
 | PS1 | [Hi-Link HLK-10M05](https://www.hlktech.net/index.php?id=134) | 42.5 mm between rows; 7.8 mm AC pin spacing, 22.6 mm DC pin spacing, Ø1.3 mm holes |

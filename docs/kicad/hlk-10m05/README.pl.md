@@ -1,4 +1,4 @@
-# HLK-10M05 — zasilacz 5 V i listwy śrubowe L/N, rewizja B
+# HLK-10M05 — zasilacz 5 V i listwy śrubowe L/N, rewizja C
 
 **Polski** · [English](README.en.md)
 
@@ -8,7 +8,7 @@ Płytka AC ze [schematu sterownika](../../README-schemat.pl.md). Z J1 faza rozch
 
 **Prototyp do weryfikacji, nie projekt dopuszczony do pracy z siecią.** Przed produkcją i uruchomieniem osoba z odpowiednimi kwalifikacjami powinna sprawdzić projekt oraz montaż, w tym izolację, warunki środowiskowe, dobór i zdolność wyłączania F1 i F2, zabezpieczenie termiczne MOV, osłony, odciążenie przewodów i ochronę przeciwporażeniową obudowy. ERC/DRC nie zastępują tych sprawdzeń ani testów elektrycznych. Nie podłączać otwartej płytki do sieci.
 
-## Parametry produkcyjne PCB — rewizja B
+## Parametry produkcyjne PCB — rewizja C
 
 | Parametr | Wartość |
 |---|---|
@@ -18,8 +18,8 @@ Płytka AC ze [schematu sterownika](../../README-schemat.pl.md). Z J1 faza rozch
 | Miedź | 2 warstwy, końcowa grubość po metalizacji 35 µm na każdej stronie |
 | Soldermaska i opis | Zielona maska po obu stronach, biały opis tylko od strony elementów |
 | Pokrycie padów | HASL bezołowiowy |
-| Otwory metalizowane (PTH) | 40 |
-| Otwory niemetalizowane (NPTH) | 12: 8 × Ø2,2 mm pod kołki oprawek i 4 × Ø3,2 mm pod mocowania M3 |
+| Otwory metalizowane (PTH) | 40, w tym 4 × Ø1,5 mm dla F1 i F2 |
+| Otwory niemetalizowane (NPTH) | 4 × Ø3,2 mm pod mocowania M3 |
 | Obróbka mechaniczna | Frezowanie po obrysie z pliku `.gm1`, bez rylcowania |
 | Panelizacja | Pojedyncza płytka bez panelizacji i marginesów technologicznych |
 
@@ -29,11 +29,11 @@ Liczbę płytek i termin realizacji ustal osobno dla każdego zamówienia.
 
 Wszystkie warianty zawierają te same pliki Gerber X2: miedź i soldermaskę po obu stronach, górny nadruk oraz obrys. Wybierz jeden zestaw zależnie od wymaganych formatów:
 
-- [Gerbery i wiercenia (ZIP)](fabrication/hlk-10m05-B-gerber-drill.zip) — dwa pliki Excellon w mm, osobno dla PTH i NPTH.
-- [Gerbery, wiercenia i źródło KiCad (ZIP)](fabrication/hlk-10m05-B-gerber-drill-kicad.zip) — ten sam zestaw z dodatkowym plikiem `.kicad_pcb`.
-- [Same Gerbery (ZIP)](fabrication/hlk-10m05-B-gerber.zip) oraz [osobny plik wierceń (DRL)](fabrication/hlk-10m05.drl) — jeden plik Excellon w mm zawierający zarówno PTH, jak i NPTH.
+- [Gerbery i wiercenia (ZIP)](fabrication/hlk-10m05-C-gerber-drill.zip) — dwa pliki Excellon w mm, osobno dla PTH i NPTH.
+- [Gerbery, wiercenia i źródło KiCad (ZIP)](fabrication/hlk-10m05-C-gerber-drill-kicad.zip) — ten sam zestaw z dodatkowym plikiem `.kicad_pcb`.
+- [Same Gerbery (ZIP)](fabrication/hlk-10m05-C-gerber.zip) oraz [osobny plik wierceń (DRL)](fabrication/hlk-10m05-C.drl) — jeden plik Excellon w mm zawierający zarówno PTH, jak i NPTH.
 
-W podglądzie producenta sprawdź, czy otwory Ø2,2 mm i Ø3,2 mm są niemetalizowane. Po zmianie PCB wygeneruj wszystkie warianty ponownie.
+Używaj razem wyłącznie plików rewizji C. W podglądzie sprawdź nadruk `REV C`, po dwa otwory na każdą oprawkę i cztery niemetalizowane otwory M3. Po zmianie PCB wygeneruj wszystkie warianty ponownie.
 
 ## Listwy obciążeń 230 V
 
@@ -54,6 +54,7 @@ F2 jest wspólny dla wszystkich kanałów, nie po 2 A na kanał. Przed użyciem 
 Patrz od strony elementów, z wejściem J1 po lewej:
 
 - **J1:** góra 1 = L, dół 2 = N. F1 jest w torze L. RV1 jest równolegle do wejścia PS1, **za** F1.
+- **F2 u góry (T2A), F1 poniżej (T1A).** Oprawki leżą poziomo. Ich osie są oddalone o 12 mm, co daje nominalnie 3 mm między osłonami. Przymierz obie osłony i sprawdź dostęp przy zamontowanych przewodach. Otwarta oprawka PTF/15 ma stopień ochrony IP00. Osłona nie zastępuje obudowy. Przed wymianą wkładki odłącz zasilanie całego urządzenia i potwierdź brak napięcia.
 - **PS1:** po lewej 1 = AC/L i 2 = AC/N; po prawej **góra 3 = −Vo (GND), dół 4 = +Vo (+5 V)**. To numeracja z [rysunku Hi-Link, ostatnia strona, TOP](https://agelectronica.lat/pdfs/textos/H/HLK-10M05.PDF). Symbol `floor-heat:HLK_10M05` w projekcie całego sterownika ma odwrotną numerację wyjść. Nie przenosić go na tę PCB.
 - **J30:** góra 2 = GND, dół 1 = +5 V. Nie mostkować GND z N ani PE. Nie podawać równolegle zasilania z USB.
 - **D1:** pole kwadratowe 1 = katoda (K, GND), 2 = anoda (A, przez R2 do +5 V). Tutaj użyto `Device:LED`, nie symbolu z projektu sterownika. C3: plus w dół, pasek minusa w górę. C1 jest niepolarny.
@@ -65,7 +66,7 @@ Wydrukuj przymiarkę **bez dopasowania do strony**. Sprawdź linijką szerokoś�
 | Oznaczenie | Element | Wymiary / wykonanie |
 |---|---|---|
 | J1 | [METZ CONNECT 31171102 / RT13702HBWC](https://media.metz-connect.com/files/171/Data_sheet_311711.PDF), 2P | 7,50 mm, wejście przewodów z lewej; nie 5,08 mm ani 7,62 mm |
-| F1, F2 | 2 × [Bulgin FX0456](https://www.bulgin.com/products/pub/media/bulgin/data/Fuseholders.pdf), zamknięte oprawki pionowe; wkładki F1 T1A i F2 T2A, obie 250 V AC | 5 × 20 mm, styki co 10 mm, cztery kołki ustalające; sprawdzić wysokość pod pokrywą |
+| F1, F2 | 2 × [PTF/15](https://www.stelvio-kontek.com/download/wesk_catalogo_ptf_singole_bassa.pdf#page=12) i 2 × [osłona BS140](https://www.stelvio-kontek.com/download/wesk_catalogo_ptf_singole_bassa.pdf#page=36); wkładki 5 × 20 mm, F1 T1A i F2 T2A, obie 250 V AC | Dwie proste nóżki, raster 22,6 mm, otwory Ø1,5 mm. Obrys z osłoną 26,6 × 9 mm |
 | J12, J21 | 2 × [Phoenix Contact MKDS 1,5/9-5,08, nr 1715815](https://www.phoenixcontact.com/pl-pl/produkty/zacisk-plytki-drukowanej-nie-wtykowy-mkds-15-9-508-1715815), śrubowe 9P | Raster 5,08 mm (nie 5,00 mm), otwory Ø1,3 mm; sprawdzić przekrój z tulejką |
 | RV1 | [Bourns MOV-10D561K](https://www.bourns.com/docs/product-datasheets/mov10d.pdf), proste nóżki | Rozstaw 7,5 mm, przesunięcie 3,8 mm; nie jest to 14D471K z ogólnego BOM |
 | PS1 | [Hi-Link HLK-10M05](https://www.hlktech.net/index.php?id=134) | 42,5 mm między rzędami; 7,8 mm po stronie AC i 22,6 mm po stronie DC, otwory Ø1,3 mm |

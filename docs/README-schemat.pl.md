@@ -36,7 +36,7 @@ Eksport schematu KiCad (arkusz A3, jeden moduł przy rozdzielaczu):
 
 ## Podział na płytki
 
-[PCB HLK-10M05, rewizja B](kicad/hlk-10m05/README.pl.md) łączy zasilacz i rozdział L/N. Pola J12–J20 odpowiadają pinom 1–9 listwy J12 na PCB, a J21–J29 pinom 1–9 listwy J21. Numerację wyprowadzeń zasilacza przy montażu należy brać z projektu PCB (PS1: 3 = −Vo, 4 = +Vo), nie z symbolu poglądowego sterownika.
+[PCB HLK-10M05, rewizja C](kicad/hlk-10m05/README.pl.md) łączy zasilacz i rozdział L/N. Pola J12–J20 odpowiadają pinom 1–9 listwy J12 na PCB, a J21–J29 pinom 1–9 listwy J21. Numerację wyprowadzeń zasilacza przy montażu należy brać z projektu PCB (PS1: 3 = −Vo, 4 = +Vo), nie z symbolu poglądowego sterownika.
 
 **230 V występuje także na stykach przekaźników K1–K9 i zaciskach J2–J10.** Oddzielić je i ich okablowanie od ESP, 1-Wire oraz RT kotła. Wyjęcie F1 nie odłącza listwy L.
 

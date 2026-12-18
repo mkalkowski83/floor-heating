@@ -34,7 +34,7 @@ The diagram shows one manifold controller. The downstairs module uses the same c
 
 ## Board layout and interconnections
 
-The [revision B HLK-10M05 board](kicad/hlk-10m05/README.en.md) combines the power supply and L/N distribution. Individual terminals J12–J20 in this diagram correspond to pins 1–9 of PCB connector J12. J21–J29 correspond to pins 1–9 of PCB connector J21. **For assembly, use the PCB's PS1 numbering (3 = −Vo, 4 = +Vo)**, not the reversed pin numbers in the controller overview.
+The [revision C HLK-10M05 board](kicad/hlk-10m05/README.en.md) combines the power supply and L/N distribution. Individual terminals J12–J20 in this diagram correspond to pins 1–9 of PCB connector J12. J21–J29 correspond to pins 1–9 of PCB connector J21. **For assembly, use the PCB's PS1 numbering (3 = −Vo, 4 = +Vo)**, not the reversed pin numbers in the controller overview.
 
 **Relay contacts K1–K9 and load terminals J2–J10 also carry 230 V.** Keep them and their wiring separate from the ESP, 1-Wire bus and boiler RT circuit. Removing F1 does not isolate the live terminal block.
 
