@@ -10,7 +10,7 @@ Płytka AC ze [schematu sterownika](../../README-schemat.pl.md). Z J1 faza rozch
 
 | Parametr | Wartość |
 |---|---|
-| Liczba i termin | 1 prototyp bez montażu elementów, termin standardowy |
+| Zakres | Wykonanie PCB bez montażu elementów |
 | Wymiary po frezowaniu | 130 × 90 mm |
 | Laminat | FR-4, grubość nominalna 1,6 mm |
 | Miedź | 2 warstwy, końcowa grubość po metalizacji 35 µm na każdej stronie |
@@ -21,15 +21,15 @@ Płytka AC ze [schematu sterownika](../../README-schemat.pl.md). Z J1 faza rozch
 | Obróbka mechaniczna | Frezowanie po obrysie z pliku `.gm1`, bez rylcowania |
 | Panelizacja | Pojedyncza płytka bez panelizacji i marginesów technologicznych |
 
-Unidruk [wymienia 1,5 mm jako standard FR-4](https://unidruk.pl/index.php/pl/technologia). Potwierdź dostępność projektowych **1,6 mm**. Wariant 1,5 mm można wycenić osobno, ale zmiana grubości wymaga uzgodnienia.
+Liczbę płytek i termin realizacji ustal osobno dla każdego zamówienia.
 
 ### Pliki produkcyjne
 
-Wybierz jeden wariant:
+Wszystkie warianty zawierają te same pliki Gerber X2: miedź i soldermaskę po obu stronach, górny nadruk oraz obrys. Wybierz jeden zestaw zależnie od wymaganych formatów:
 
-- **[Unidruk](https://unidruk.pl/index.php/pl/jak-zamawiac):** [ZIP z Gerberami, wierceniami i źródłem KiCad](fabrication/hlk-10m05-B-unidruk.zip). Wiercenia PTH i NPTH są w osobnych plikach Excellon w mm.
-- **Formularz z jednym polem:** [ZIP z Gerberami i wierceniami](fabrication/hlk-10m05-B-gerber-drill.zip) bez źródła KiCad.
-- **Osobne pola Gerber i wiercenia:** [ZIP tylko z Gerberami](fabrication/hlk-10m05-B-gerber.zip) i [wspólny plik Excellon](fabrication/hlk-10m05.drl).
+- [Gerbery i wiercenia (ZIP)](fabrication/hlk-10m05-B-gerber-drill.zip) — dwa pliki Excellon w mm, osobno dla PTH i NPTH.
+- [Gerbery, wiercenia i źródło KiCad (ZIP)](fabrication/hlk-10m05-B-gerber-drill-kicad.zip) — ten sam zestaw z dodatkowym plikiem `.kicad_pcb`.
+- [Same Gerbery (ZIP)](fabrication/hlk-10m05-B-gerber.zip) oraz [osobny plik wierceń (DRL)](fabrication/hlk-10m05.drl) — jeden plik Excellon w mm zawierający zarówno PTH, jak i NPTH.
 
 W podglądzie producenta sprawdź, czy otwory Ø2,2 mm i Ø3,2 mm są niemetalizowane. Po zmianie PCB wygeneruj wszystkie warianty ponownie.
 
