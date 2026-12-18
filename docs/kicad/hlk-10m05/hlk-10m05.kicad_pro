@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "filename": "hlk-10m05.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "meta": {
+        "version": 2
+      },
+      "rules": {
+        "min_clearance": 0.25,
+        "min_track_width": 0.3,
+        "min_copper_edge_clearance": 1.0,
+        "min_hole_clearance": 0.4
+      },
+      "track_widths": [
+        0,
+        0.5,
+        1.2,
+        2.0
+      ]
+    }
+  },
+  "net_settings": {
+    "meta": {
+      "version": 3
+    },
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.3,
+        "track_width": 0.5,
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      },
+      {
+        "name": "AC",
+        "clearance": 4.0,
+        "track_width": 1.2,
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      },
+      {
+        "name": "DC",
+        "clearance": 0.35,
+        "track_width": 2.0,
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "AC",
+        "pattern": "/L"
+      },
+      {
+        "netclass": "AC",
+        "pattern": "/L_F1"
+      },
+      {
+        "netclass": "AC",
+        "pattern": "/N"
+      },
+      {
+        "netclass": "DC",
+        "pattern": "/+5V"
+      },
+      {
+        "netclass": "DC",
+        "pattern": "/GND"
+      },
+      {
+        "netclass": "DC",
+        "pattern": "/LED_A"
+      }
+    ]
+  },
+  "sheets": [
+    [
+      "991d81e6-ae29-527d-ae85-d1b27e20f49c",
+      "Root"
+    ]
+  ]
+}
