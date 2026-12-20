@@ -6,7 +6,7 @@ Lp,Kategoria,Element,Spec / uwagi,Ilość,Jedn.,Faza,Status,Szac. cena (PLN),Lin
 5,Zasilanie AC,Bezpiecznik T1A zwłoczny + PTF/15 + BS140,"F1. Tylko tor HLK, przed modułem. 5 × 20 mm, 250 V AC. Proste nóżki, raster 22,6 mm, otwory Ø1,5 mm.",1,kpl.,kupić,do zakupu,,,Oprawka otwarta IP00. Dobrać osobną osłonę BS140. Przed wymianą odłączyć zasilanie sieciowe.
 6,Zasilanie AC,"Warystor MOV, L–N","Na płytce AC, równolegle do wejścia HLK. 275 V AC, typowo 10D471K albo 14D471K.",1,szt.,kupić,do zakupu,,,Wariant PCB HLK rew. D: RV1 Bourns MOV-10D561K zamiast warystora z płytki uniwersalnej.
 7,Zasilanie AC,"Zacisk śrubowy 2P, L/N",Wejście płytki AC.,1,szt.,kupić,do zakupu,,,Jak J1 na płytce AC w szambie. To wejście 230 V modułu.
-8,Zasilanie AC,"Zacisk śrubowy 2P, +5 V / GND",Wyjście płytki AC: VIN ESP oraz JD-VCC obu modułów przekaźników. Zacisk na tej samej płytce co HLK.,1,szt.,kupić,do zakupu,,,Jak J2 w szambie. GND logiki nie łączyć z N sieci.
+8,Zasilanie AC,"Wyjście XH 2P i wiązka, +5 V / GND",Białe złącze i wiązka na posiadanej płytce HLK. Rew. D J30: JST B2B-XH-A + XHP-2 + 2 × SXH-001T-P0.6N.,1,szt.,kupiony,kupiony,,,"Rew. D: 1 = +5 V (czerwony), 2 = GND (czarny). Sprawdzić polaryzację na prototypie."
 9,Zasilanie AC,Płytka uniwersalna AC,"Płytka AC z HLK, F1, F2, MOV, J1, wyjściem +5 V/GND i szynami L/N. Alternatywa dla płytki uniwersalnej: PCB HLK rew. D, 130 × 90 mm.",1,szt.,kupić,do zakupu,,,"Dla PCB rew. D stosować listę części z docs/kicad/hlk-10m05/README.pl.md (m.in. oprawki, zaciski, RV1, C3). Odstępy sieciowe także przy przekaźnikach i zaciskach odbiorników."
 10,Zasilanie AC,Kondensator ceramiczny 100 nF / 50 V,"Osiowy, monolityczny. C1 przy +5 V/GND wyjścia HLK (PS1), C2 przy VIN ESP (U1). Nie X2 — tylko 5 V.",2,szt.,kupić,do zakupu,,https://allegro.pl/oferta/kondensator-monolityczny-100nf-50v-osiowy-10szt-12324094122,Paczka 10 szt. na Allegro. Nie pod 230 V / nie kondensator X2.
 11,Zasilanie AC,Dioda LED czerwona 3 mm,"D1. Świeci, gdy na wyjściu HLK jest +5 V. Anoda przez R2 do +5 V, katoda do GND.",1,szt.,kupić,do zakupu,,,Jedna dioda na zasilacz. Kanały przekaźników mają własne diody.
@@ -19,7 +19,7 @@ Lp,Kategoria,Element,Spec / uwagi,Ilość,Jedn.,Faza,Status,Szac. cena (PLN),Lin
 18,Obciążenie,Zacisk śrubowy 2P RT,J11. Suchy styk NO–COM na zacisk RT kotła VC 15CS/1-5.,1,szt.,kupić,do zakupu,,,Bez 230 V. Nie Burner off.
 19,Siłowniki,Siłownik termoelektryczny 230 V NC,Gwint jak na rozdzielaczu (często M30×1.5). NC: zasilony = zawór otwarty.,4,szt.,kupić,do zakupu,,,Docelowo do 8.
 20,Przyłącza,Kabel HD → Vaillant,Suchy styk modułu na zacisk RT.,1,kpl.,kupić,do zakupu,,,eBUS zostaje głównym żądaniem ciepła.
-21,Przyłącza,"Przewody, tulejki, oznaczniki","230 V: 0,75–1,5 mm². J30: AWG22. 1-Wire: cieńszy przewód. Tulejki i numerki. Między płytkami: do 9 przewodów L_OBC na COM K1–K9 i 9 przewodów N do J2–J10, osobno +5 V i GND.",1,kpl.,kupić,do zakupu,,,"Rew. D, J30: JST B2B-XH-A + XHP-2 + 2 × SXH-001T-P0.6N. Pin 1: +5 V (czerwony), 2: GND (czarny)."
+21,Przyłącza,"Przewody 230 V i 1-Wire, tulejki, oznaczniki","230 V: 0,75–1,5 mm². Do 9 przewodów L_OBC na COM K1–K9 i 9 przewodów N do J2–J10. Do tego kabel 1-Wire, tulejki i oznaczniki.",1,kpl.,kupić,do zakupu,,,Wiązka HLK: poz. 8. Przewody DC i GPIO: poz. 39–41.
 22,Obudowa,Obudowa modułu,"Mieści płytkę AC (HLK, zaciski 230 V) i płytkę logiki (ESP, przekaźniki, 1-Wire). Strona 230 V i strona logiki rozdzielone.",1,szt.,kupić,do zakupu,,,"IP65, jeśli kotłownia jest wilgotna. HLK i zaciski 230 V po jednej stronie, ESP po drugiej. Przekaźniki na granicy, bo mają śruby 230 V i goldpiny 5 V."
 23,Temperatura,"DS18B20, sonda Ø ~6 mm","U4 zasilanie rozdzielacza, U5 powrót. Przewód 1–2 m.",2,szt.,kupić,do zakupu,,,Montaż przylgowy na belkach.
 24,Temperatura,Montaż przylgowy,"Opaski, pasta termoprzewodząca, izolacja.",2,kpl.,kupić,do zakupu,,,Bazowy montaż.
@@ -31,3 +31,14 @@ Lp,Kategoria,Element,Spec / uwagi,Ilość,Jedn.,Faza,Status,Szac. cena (PLN),Lin
 30,Rezerwa,Pompa wtórna i sprzęgło,"Kanał K9, J10 i J29 są na liście. Samej pompy nie kupować.",0,—,nie kupować,n/d,,,Osobna decyzja z hydraulikiem.
 31,Out,Zigbee na sterowniku,"Odrzucone. Moduł jest na Wi-Fi, sieć IoT bez WAN.",0,—,nie kupować,nie kupować,,,
 32,Docelowo,Moduł dół,"Kopia pozycji kupowanych dla modułu góra, łącznie z płytką AC.",0,—,odłożone,odłożone,,,
+33,Przyłącza,Złączka WAGO 221-415,"5 torów połączonych wewnętrznie. Osobna złączka dla +5 V, GND i +3,3 V.",3,szt.,kupić,do zakupu,,,"Z HLK osobne pary do ESP i cewek U2/U3. +3,3 V z ESP do VCC U2/U3 i czujników."
+34,Przyłącza,Uchwyt do WAGO 221-415,"Do przykręcenia do płyty montażowej, po jednym na złączkę 5-przewodową.",3,szt.,kupić,do zakupu,,,
+35,Przyłącza,Obudowa żeńska Dupont 1×10,"Raster 2,54 mm. U2: GND, IN1–IN8, VCC.",1,szt.,kupić,do zakupu,,,Kolejność pinów sprawdzić na module. Styki w poz. 38.
+36,Przyłącza,Obudowa żeńska Dupont 1×4,"Raster 2,54 mm. U3: GND, IN1, IN2, VCC.",1,szt.,kupić,do zakupu,,,Kolejność pinów sprawdzić na module. Styki w poz. 38.
+37,Przyłącza,Obudowa żeńska Dupont 1×3,"Raster 2,54 mm. Zasilanie cewek U2 i U3: obsadzić tylko JD-VCC (+5 V) i GND.",2,szt.,kupić,do zakupu,,,Zdjąć zworki JD-VCC–VCC. Pin VCC pozostawić wolny w tej wtyczce.
+38,Przyłącza,Styki żeńskie zaciskane Dupont,"Do obudów 2,54 mm z poz. 35–37. Dobrać do AWG22 i AWG24 oraz średnicy izolacji.",30,szt.,kupić,do zakupu,,,Maks. 18 styków (10 + 4 + 2 × 2) i 12 zapasowych. Tylko niskie napięcie DC.
+39,Przyłącza,Linka AWG22 czerwona,"0,33 mm². +5 V od złączki do VIN ESP i JD-VCC obu modułów.",2,m,kupić,do zakupu,,,Nie podawać +5 V na GPIO ani VCC przy IN.
+40,Przyłącza,Linka AWG22 czarna,"0,33 mm². GND od złączki do ESP i obu modułów przekaźników.",2,m,kupić,do zakupu,,,Nie łączyć GND z N ani PE.
+41,Przyłącza,Linka AWG24 wielokolorowa,"Zestaw do 10 linii GPIO i połączeń +3,3 V. Długości wg przymiarki na płycie 30 × 20 cm.",1,kpl.,kupić,do zakupu,,,Od strony adaptera ESP32 użyć tulejek pasujących do zacisków.
+42,Obudowa,Podstawki samoprzylepne pod opaski,Do mocowania wiązek sterowania i zasilania DC na płycie.,10,szt.,kupić,do zakupu,,,Nie zastępują odciążenia przewodów sieciowych.
+43,Obudowa,Korytko kablowe z pokrywą,Osobna trasa 230 V wzdłuż lewej i dolnej krawędzi płyty. Długość i przekrój wg przymiarki.,1,kpl.,kupić,do zakupu,,,"GPIO, zasilanie DC i RT prowadzić poza tym korytkiem."
