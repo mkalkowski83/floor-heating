@@ -6,7 +6,7 @@ No.,Category,Item,Specification / notes,Qty,Unit,Phase,Status,Est. price (PLN),L
 5,AC supply,T1A time-delay fuse + PTF/15 + BS140,"F1. HLK branch only; upstream of the module. 5 × 20 mm, 250 V AC. Straight leads, 22.6 mm pitch, Ø1.5 mm holes.",1,set,Buy,To purchase,,,Open IP00 holder. Include a separate BS140 cover. Isolate mains before replacing the fuse.
 6,AC supply,"MOV varistor, L–N","Across the HLK input on the AC board. 275 V AC, typically 10D471K or 14D471K.",1,pc,Buy,To purchase,,,For rev D of the HLK PCB use RV1 Bourns MOV-10D561K instead of the prototyping board part.
 7,AC supply,"2-pole screw terminal, L/N",AC board input.,1,pc,Buy,To purchase,,,Like J1 on the tank monitor AC board. This is the module's 230 V input.
-8,AC supply,"2-pole screw terminal, +5 V / GND",AC board output to ESP VIN and JD-VCC on both relay modules. On the same board as the HLK.,1,pc,Buy,To purchase,,,Like J2 on the tank monitor. Do not connect logic GND to mains neutral.
+8,AC supply,"2-pin XH output and harness, +5 V / GND",Existing white connector and harness on the HLK board. Rev D J30: JST B2B-XH-A + XHP-2 + 2 × SXH-001T-P0.6N.,1,pc,Purchased,Purchased,,,"Rev D: 1 = +5 V (red), 2 = GND (black). Verify polarity on the prototype."
 9,AC supply,AC prototyping board,"AC board with HLK, F1, F2, MOV, J1, +5 V/GND output and L/N blocks. Alternative: HLK PCB rev D, 130 × 90 mm.",1,pc,Buy,To purchase,,,"For rev D use docs/kicad/hlk-10m05/README.en.md for holders, terminals, RV1 and C3. Maintain mains isolation at the relays and load terminals too."
 10,AC supply,100 nF / 50 V ceramic capacitor,"Axial monolithic. C1 at HLK (PS1) +5 V/GND output, C2 near ESP (U1) VIN. Not X2; 5 V only.",2,pc,Buy,To purchase,,https://allegro.pl/oferta/kondensator-monolityczny-100nf-50v-osiowy-10szt-12324094122,Pack of 10. Not for 230 V; not an X2 capacitor.
 11,AC supply,3 mm red LED,"D1. Lights when HLK supplies +5 V. Anode via R2 to +5 V, cathode to GND.",1,pc,Buy,To purchase,,,One LED per supply. The relay channels have their own LEDs.
@@ -19,7 +19,7 @@ No.,Category,Item,Specification / notes,Qty,Unit,Phase,Status,Est. price (PLN),L
 18,Loads,2-pole RT screw terminal,J11. NO–COM dry contact to boiler RT on the VC 15CS/1-5.,1,pc,Buy,To purchase,,,No 230 V. Do not use Burner off.
 19,Actuators,230 V NC thermal actuator,Match the manifold thread (often M30×1.5). NC: energised = valve open.,4,pc,Buy,To purchase,,,Up to eight eventually.
 20,Wiring,HD cable to Vaillant,Module dry contact to RT.,1,set,Buy,To purchase,,,eBUS remains the primary heat demand path.
-21,Wiring,"Wires, ferrules and markers","230 V: 0.75–1.5 mm². J30: AWG22. Smaller wires for 1-Wire. Ferrules and labels. Between boards: up to nine L_OBC wires to K1–K9 COM and nine neutral wires to J2–J10, plus +5 V and GND.",1,set,Buy,To purchase,,,"Rev D, J30: JST B2B-XH-A + XHP-2 + 2 × SXH-001T-P0.6N. Pin 1: +5 V (red), 2: GND (black)."
+21,Wiring,"Mains and 1-Wire cables, ferrules and markers","230 V: 0.75–1.5 mm². Up to nine L_OBC wires to K1–K9 COM and nine N wires to J2–J10. Include 1-Wire cable, ferrules and markers.",1,set,Buy,To purchase,,,HLK harness: item 8. DC and GPIO wires: items 39–41.
 22,Enclosure,Controller enclosure,"Houses the AC board (HLK, 230 V terminals) and controller board (ESP, relays, 1-Wire). Separate mains from logic.",1,pc,Buy,To purchase,,,"IP65 for damp boiler rooms. HLK and 230 V terminals on one side, ESP on the other. Relays at the boundary: 230 V screw terminals and 5 V headers."
 23,Temperature,"DS18B20 probe, approx. Ø6 mm","U4 manifold flow, U5 return. 1–2 m cable.",2,pc,Buy,To purchase,,,Surface mount on manifold headers.
 24,Temperature,Surface mounting,"Straps, thermal compound and insulation.",2,set,Buy,To purchase,,,Default mounting method.
@@ -31,3 +31,14 @@ No.,Category,Item,Specification / notes,Qty,Unit,Phase,Status,Est. price (PLN),L
 30,Reserved,Secondary pump and hydraulic separator,"K9, J10 and J29 are included. Do not buy the pump yet.",0,—,Do not buy,N/A,,,Separate decision with the heating installer.
 31,Excluded,Zigbee on the controller,Rejected. The module uses Wi-Fi on an IoT network without WAN access.,0,—,Do not buy,Do not buy,,,
 32,Future,Downstairs module,"Repeat the upstairs purchases, including the AC board.",0,—,Deferred,Deferred,,,
+33,Wiring,WAGO 221-415 connector,"Five internally connected ports. Use a separate connector for each rail: +5 V, GND and +3.3 V.",3,pc,Buy,To purchase,,,Separate pairs from HLK to ESP and U2/U3 coils. ESP +3.3 V to U2/U3 VCC and sensors.
+34,Wiring,WAGO 221-415 mounting holder,Screw to the mounting plate. One holder per five-port connector.,3,pc,Buy,To purchase,,,
+35,Wiring,Dupont 1×10 female housing,"2.54 mm pitch. U2: GND, IN1–IN8, VCC.",1,pc,Buy,To purchase,,,Check pin order on the board. Contacts in item 38.
+36,Wiring,Dupont 1×4 female housing,"2.54 mm pitch. U3: GND, IN1, IN2, VCC.",1,pc,Buy,To purchase,,,Check pin order on the board. Contacts in item 38.
+37,Wiring,Dupont 1×3 female housing,2.54 mm pitch. U2 and U3 coil supplies: populate only JD-VCC (+5 V) and GND.,2,pc,Buy,To purchase,,,Remove the JD-VCC–VCC jumpers. Leave VCC empty on these plugs.
+38,Wiring,Dupont female crimp contacts,For 2.54 mm housings in items 35–37. Match AWG22 and AWG24 conductors and insulation diameters.,30,pc,Buy,To purchase,,,Up to 18 contacts (10 + 4 + 2 × 2) plus 12 spares. Low-voltage DC only.
+39,Wiring,Red AWG22 stranded wire,0.33 mm². +5 V from connector to ESP VIN and both JD-VCC inputs.,2,m,Buy,To purchase,,,Keep +5 V off GPIO and VCC next to IN.
+40,Wiring,Black AWG22 stranded wire,0.33 mm². GND from connector to ESP and both relay modules.,2,m,Buy,To purchase,,,Keep GND separate from N and PE.
+41,Wiring,Multicolour AWG24 stranded wire,Assortment for 10 GPIO lines and +3.3 V wiring. Measure runs on the 30 × 20 cm plate.,1,set,Buy,To purchase,,,Use ferrules suited to the ESP32 adapter terminals.
+42,Enclosure,Self-adhesive cable tie mounts,Secure control and DC supply wiring to the plate.,10,pc,Buy,To purchase,,,Not a substitute for mains cable strain relief.
+43,Enclosure,Covered wiring duct,Dedicated 230 V route along the left and bottom edges. Measure length and size to fit the bundle.,1,set,Buy,To purchase,,,"Route GPIO, DC power and RT outside this duct."
