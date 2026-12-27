@@ -4,4 +4,5 @@ HD: eBUS z HA (główne) + styk z modułu jako bramka CO — NIE Burner off
 Pompa: tylko rezerwa przekaźnika w fazie 1
 Temp.: 2× DS18B20 przylgowo; opcja A = tuleje
 Radio: Wi‑Fi IoT bez WAN
+Montaż: docs/manifold-assembly.pdf · połączenia i kontrola: docs/README-schemat.pl.md
 Import do Google Sheets: Plik → Importuj → Prześlij → ten CSV (separator: przecinek)

@@ -6,6 +6,62 @@
 
 The diagram shows one manifold controller. The downstairs module uses the same circuit. Component references and net names match the shared KiCad project. `ZAW1`–`ZAW8` identify valves 1–8; `POMPA` means pump.
 
+[Two-page A4 assembly guide](manifold-assembly.pdf) · [Shopping list](bom/floor-heating-manifold-phase1.en.xlsx)
+
+<!-- Export from docs/: rsvg-convert -f pdf -w 297mm -h 210mm -o manifold-assembly.pdf manifold-layout.svg manifold-wiring.svg -->
+
+## Layout on the 300 × 200 mm plate
+
+![Prototype: HLK at left, WAGO connectors in the centre, ESP32 and XH at right, relays below the DC duct](manifold-layout.svg)
+
+The drawing shows **harness routes, not a drilling template or pin order**. With J1 on the left, the prototype has blue N at the top and green L after F2 at the bottom. The [rev D PCB](kicad/hlk-10m05/README.en.md) has L at the top and N at the bottom. Verify continuity with power disconnected; do not rely on position or colour.
+
+1. Check the fit of all boards, plugs, WAGO holders and covers with the enclosure closed. Prefer an insulating plate without copper. **Single-sided copper-clad laminate has a conductive back**: do not use it as insulation or a bus. Have an electrician assess touch protection, fixings, clearances and PE before use. Acrylic spacers alone do not provide that protection. Choose insulating standoffs and screws to suit the holes, solder protrusions and operating temperature.
+2. Fit the HLK at the top left, white XH output facing the WAGO connectors. Keep the ESP32 on its screw-terminal adapter, antenna at the edge away from copper and wiring. Leave USB accessible. Use the blue XH board below the ESP **only for 1-Wire**, not 5 V distribution.
+3. Orient U2 and U3 with IN headers up and contacts down. Place J2–J9 outside the duct near the actuator cable exit. Keep J11 and RT wiring separate on the right. Identify relay channels by markings, not physical order.
+4. Use separate covered slotted ducts (width × height): **25 × 40 mm** for mains on the left and below U2, **15 × 30 mm** for DC and GPIO above the relays. Trial sizes only: check bend space, cover removal and capacity for eight circuits. Enlarge the enclosure if needed rather than combining routes. Use mounts and ties for DC harnesses and independent strain relief at cable entries.
+
+## Prototype wiring — phase 1
+
+![W1–W3 power distribution, GPIO to IN, 1-Wire pull-up, actuator contacts and separate RT circuit](manifold-wiring.svg)
+
+### Power distribution
+
+Each of the three mounted WAGO 221-415 connectors has five common ports. **One conductor per port, one rail per connector.** Port numbers are local labels. There are 13 wire ends; GPIO bypasses the WAGOs. The HLK limit is 2 A total, not per branch.
+
+| Connector | 1 — source | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| W1 · +5 V | HLK XH +5 V | U1 VIN | U2 JD-VCC | U3 JD-VCC | spare |
+| W2 · GND | HLK XH GND | U1 GND | U2 GND | U3 GND | S0 GND |
+| W3 · +3.3 V | U1 3V3 | U2 VCC | U3 VCC | S0 VDD | spare |
+
+Run separate AWG22 pairs from W1/W2 to the ESP and each relay board. Do not feed coils through the ESP. Fit C2 locally across VIN and GND. Use AWG24 for control and +3.3 V with ferrules matched to the adapter terminals. Label voltages at both ends.
+
+### Relay plugs
+
+With power removed, **remove both JD-VCC–VCC jumpers**. Check the 2.54 mm pitch, markings and continuity between the two GND pins on each module. This harness assumes a common ground on each board and 3.3 V compatible inputs. If grounds are separate or compatibility is uncertain, do not bridge them or connect GPIO before checking the board schematic.
+
+| Female Dupont housing | Populate by pin label, not viewing direction |
+|---|---|
+| 2 × 1×3, U2 and U3 | JD-VCC from W1 and GND from W2. Leave VCC empty. |
+| 1×10, U2 | IN1–IN8 from GPIO 16, 17, 18, 19, 21, 22, 23, 25 respectively; VCC from W3. Leave GND empty. |
+| 1×4, U3 | IN1 from GPIO26, IN2 from GPIO27; VCC from W3. Leave GND empty. |
+
+This uses 16 contacts (4 + 9 + 3) of the 30 purchased. GPIO16/17 may be labelled RX2/TX2. Never apply 5 V to GPIO. Disconnect external power before connecting USB.
+
+### XH breakout and probes
+
+S0–S2 identify the three connectors on the prototyping board. S0 takes **VDD from W3.4, GND from W2.5 and DQ from GPIO4**. S1 goes to U4 (flow), S2 to U5 (return). Connect like pins in parallel across all three connectors, keeping VDD, GND and DQ separate. Fit one R1 **4.7 kΩ between DQ and VDD** on the board, not one per probe.
+
+Label the three functions at each header. Match housings and contacts to the actual pitch, pin count and wire size. Populate three contacts per housing, leaving extra positions empty. Do not assume compatibility with the two-pin HLK plug. Without the breakout two separate probe returns would require a sixth GND port.
+
+### Loads and checks
+
+- For each connected channel: L after F2 to COM, NO to actuator terminal pin 1, N to pin 2. Examples: J21 → K1 → J2.1 and J12 → J2.2; J28 → K8 → J9.1 and J19 → J9.2. Leave NC unused. Phase 1 uses three or four actuators.
+- **Leave the load side of K9 and J10 unwired**. Do not route mains to U3. K10 NO/COM → J11.1/J11.2 → RT, with no mains or GND connection. Check isolation from RT before adding a pump.
+- Disconnect all sources, including USB and the boiler. Verify harness polarity, absence of shorts between rails and COM/NO markings. Test logic and active-low operation from a separate current-limited 5 V supply with HLK, loads and RT disconnected. Verify both sensors and channel assignments.
+- **Never power the open prototype from mains.** Have an electrician install and inspect the mains section, including protection, insulation, covers, PE and strain relief. D1 cannot establish absence of mains voltage.
+
 ## Schematic legend
 
 | Reference | Part | Function |
@@ -36,7 +92,7 @@ The diagram shows one manifold controller. The downstairs module uses the same c
 
 The [revision D HLK-10M05 board](kicad/hlk-10m05/README.en.md) combines the power supply and L/N distribution. Individual terminals J12–J20 in this diagram correspond to pins 1–9 of PCB connector J12. J21–J29 correspond to pins 1–9 of PCB connector J21. **For assembly, use the PCB's PS1 numbering (3 = −Vo, 4 = +Vo)**, not the reversed pin numbers in the controller overview.
 
-**Relay contacts K1–K9 and load terminals J2–J10 also carry 230 V.** Keep them and their wiring separate from the ESP, 1-Wire bus and boiler RT circuit. Removing F1 does not isolate the live terminal block.
+**Connected actuator relay contacts and load terminals also carry 230 V.** Keep them and their wiring separate from the ESP, 1-Wire bus and boiler RT circuit. Removing F1 does not isolate the live terminal block.
 
 | Board | Parts |
 |---|---|
@@ -46,8 +102,8 @@ The [revision D HLK-10M05 board](kicad/hlk-10m05/README.en.md) combines the powe
 Connections between boards:
 
 - From J30 on the AC board to the ESP and relay modules: pin 1 = `+5V`, pin 2 = `GND`.
-- `L_OBC`: nine wires from the L block (J21–J29) to COM on K1–K9.
-- Relay NO contacts to pin 1 of J2–J10 and then to the actuators and pump. Neutral from J12–J20 to pin 2 of each corresponding load terminal.
+- `L_OBC`: up to eight wires from the L block (J21–J28) to COM on K1–K8. J29 to K9 is only for a future pump.
+- K1–K8 NO contacts to pin 1 of J2–J9, neutral from J12–J19 to pin 2. J20 and J29 are pump spares. **J29 remains live after F2** even without a pump.
 
 ## Wire sizes and identification
 
@@ -68,7 +124,7 @@ For 230 V wiring, the design specifies stranded H07V-K (450/750 V) with ferrules
 | DS18B20: `+3V3`, `GND`, `DQ` | 0.5 mm², 3 cores | Red / black / green | 1–2 m, twisted pair or screened cable |
 
 - Do not connect `GND` to `N` or `PE`.
-- Bond the metal mounting plate in this design to PE. Use nylon standoffs for the logic boards.
+- In the metal mounting plate variant, bond the plate to PE and use nylon standoffs for the logic boards. Route PE separately to equipment requiring it.
 - The diagram uses olive, blue, black and red for readability only. Follow applicable wiring standards for the installation.
 
 ## Nets

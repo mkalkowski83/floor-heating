@@ -2,11 +2,63 @@
 
 **Polski** · [English](README-schematic.en.md)
 
-Eksport schematu KiCad (arkusz A3, jeden moduł przy rozdzielaczu):
+[Montaż i połączenia — 2 strony A4](manifold-assembly.pdf) · [Schemat elektryczny KiCad A3](floor-heating-manifold.pdf) · [Lista zakupów](bom/floor-heating-manifold-phase1.xlsx)
 
-[floor-heating-manifold.pdf](floor-heating-manifold.pdf)
+<!-- Eksport z docs/: rsvg-convert -f pdf -w 297mm -h 210mm -o manifold-assembly.pdf manifold-layout.svg manifold-wiring.svg -->
 
 Źródło: [`kicad/floor-heating-manifold/floor-heating-manifold.kicad_pro`](kicad/floor-heating-manifold/floor-heating-manifold.kicad_pro). Ten sam układ dotyczy modułu dolnego.
+
+## Rozmieszczenie na płycie 300 × 200 mm
+
+![Prototyp: HLK po lewej, WAGO pośrodku, ESP32 i XH po prawej, przekaźniki poniżej oddzielnego kanału DC](manifold-layout.svg)
+
+Rysunek pokazuje **trasy wiązek, nie szablon wiercenia ani kolejność pinów**. Na prototypie z wejściem J1 po lewej górna listwa niebieska to N, dolna zielona to L za F2. Na [PCB rew. D](kicad/hlk-10m05/README.pl.md) u góry jest L, u dołu N. Potwierdź funkcje pomiarem ciągłości przy odłączonym zasilaniu, nie kolorem ani położeniem.
+
+1. Przymierz moduły, wtyki, uchwyty WAGO i pokrywy w zamkniętej obudowie. Preferowana płyta izolacyjna bez miedzi. **Jednostronny laminat z miedzią ma przewodzący spód**: nie używaj go jako szyny ani izolacji. Przed użyciem elektryk musi ocenić ochronę przed dotykiem, mocowania, odstępy i PE. Same dystanse akrylowe tego nie zapewniają. Dobierz izolacyjne dystanse i śruby do otworów, wystających lutów i temperatury pracy.
+2. HLK u góry po lewej, białe wyjście XH w stronę WAGO. ESP32 zostaw w podstawce z zaciskami śrubowymi, anteną przy krawędzi z dala od miedzi i przewodów. Zostaw dostęp do USB. Niebieska płytka XH pod ESP służy **tylko do 1-Wire**, nie do rozdziału 5 V.
+3. U2 i U3 zamontuj wejściami IN do góry, stykami do dołu. Zaciski J2–J9 umieść przy wyjściu przewodów siłowników, poza korytkiem; J11 i przewód RT osobno z prawej. Nie wyznaczaj numeru kanału na podstawie położenia kostki.
+4. Korytka grzebieniowe z pokrywą (szer. × wys.): **25 × 40 mm** na 230 V z lewej i pod U2, **15 × 30 mm** na DC i GPIO nad przekaźnikami. To wymiary do przymiarki, nie gwarancja pojemności. Sprawdź miejsce na łuki, zdjęcie pokrywy i docelowe osiem obwodów. Jeśli brakuje miejsca, powiększ obudowę zamiast łączyć trasy. Podstawki i opaski mocują wiązki DC; przy wejściu kabli zastosuj niezależne odciążenie.
+
+## Połączenia prototypu — faza 1
+
+![Rozdział zasilania W1–W3, GPIO do IN, rezystor 1-Wire, styki siłowników i odseparowany RT](manifold-wiring.svg)
+
+### Rozdział zasilania
+
+Każda z trzech WAGO 221-415 w uchwycie ma pięć połączonych miejsc. **Jedna żyła na miejsce, jedna sieć na złączkę.** Numery są umowne. Razem 13 końców przewodów; sygnały GPIO omijają WAGO. Limit HLK to 2 A łącznie, nie na odgałęzienie.
+
+| Złączka | 1 — zasilanie | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| W1 · +5 V | HLK XH +5 V | U1 VIN | U2 JD-VCC | U3 JD-VCC | wolne |
+| W2 · GND | HLK XH GND | U1 GND | U2 GND | U3 GND | S0 GND |
+| W3 · +3,3 V | U1 3V3 | U2 VCC | U3 VCC | S0 VDD | wolne |
+
+Prowadź osobne pary AWG22 z W1/W2 do ESP i każdego modułu, nie przez ESP do cewek. C2 umieść lokalnie przy VIN i GND. Linie sterujące i +3,3 V: AWG24, tulejki dopasowane do zacisków adaptera. Oznacz napięcia na obu końcach.
+
+### Wtyczki przekaźników
+
+Przy odłączonym zasilaniu zdejmij **obie zworki JD-VCC–VCC**. Sprawdź raster 2,54 mm, nadruki i ciągłość pomiędzy dwoma pinami GND na każdym module. Poniższy wariant zakłada wspólną masę na każdej płytce oraz wejścia zgodne z 3,3 V. Jeśli masy są rozdzielone lub brak potwierdzenia zgodności, nie zwieraj ich w ciemno i nie podłączaj GPIO przed sprawdzeniem schematu modułu.
+
+| Obudowa żeńska Dupont | Obsada według nadruków, nie kierunku patrzenia |
+|---|---|
+| 2 × 1×3, U2 i U3 | JD-VCC z W1 i GND z W2. Pozycja VCC pusta. |
+| 1×10, U2 | IN1–IN8 kolejno z GPIO 16, 17, 18, 19, 21, 22, 23, 25; VCC z W3. GND pusty. |
+| 1×4, U3 | IN1 z GPIO26, IN2 z GPIO27; VCC z W3. GND pusty. |
+
+To 16 styków (4 + 9 + 3) z 30 w zestawie. GPIO16/17 na adapterze mogą być opisane RX2/TX2. Nie podawaj 5 V na wejścia ESP. Przed dołączeniem USB odłącz zewnętrzne zasilanie.
+
+### Rozgałęźnik XH i sondy
+
+S0–S2 to lokalne oznaczenia trzech złączy na płytce uniwersalnej. S0 przyjmuje **VDD z W3.4, GND z W2.5, DQ z GPIO4**. S1 prowadzi do U4 (zasilanie rozdzielacza), S2 do U5 (powrót). Połącz równolegle trzy oddzielne linie: VDD wszystkich złączy, GND wszystkich złączy i DQ wszystkich złączy. Jeden R1 **4,7 kΩ między DQ a VDD** na płytce, nie po jednym na sondę.
+
+Oznacz te trzy funkcje przy każdym gnieździe. Dobierz wtyki do faktycznego rastra, liczby pozycji i przekroju żył. Obsadzaj po trzy styki, pozostałe zostaw puste. Nie zakładaj zgodności z XH 2P zasilacza. Bez rozgałęźnika dwie osobne masy sond wymagałyby szóstego miejsca GND.
+
+### Odbiorniki i kontrola
+
+- Dla każdego używanego kanału: L za F2 → COM, NO → pin 1 zacisku siłownika, N → pin 2. Przykłady: J21 → K1 → J2.1 i J12 → J2.2; J28 → K8 → J9.1 i J19 → J9.2. NC wolny. W fazie 1 podłączone są 3–4 siłowniki.
+- **K9 i J10 pozostają niepodłączone po stronie obciążenia**. Nie doprowadzaj fazy do U3. K10 NO/COM → J11.1/J11.2 → RT, bez sieci i bez połączenia z GND. Przed dodaniem pompy sprawdź separację jej obwodu od RT.
+- Odłącz wszystkie źródła, także USB i kocioł. Sprawdź polaryzację wiązek, brak zwarć między szynami i oznaczenia COM/NO. Logikę i działanie LOW przetestuj z osobnego zasilacza 5 V z ograniczeniem prądowym, przy odpiętym HLK, odbiornikach i RT. Sprawdź oba czujniki i przypisanie kanałów.
+- **Nie zasilaj otwartego prototypu z sieci.** Montaż i odbiór części 230 V zleć elektrykowi, w tym sprawdzenie zabezpieczeń, izolacji, osłon, PE i odciążenia kabli. D1 nie jest wskaźnikiem braku napięcia.
 
 ## Legenda
 
@@ -38,7 +90,7 @@ Eksport schematu KiCad (arkusz A3, jeden moduł przy rozdzielaczu):
 
 [PCB HLK-10M05, rewizja D](kicad/hlk-10m05/README.pl.md) łączy zasilacz i rozdział L/N. Pola J12–J20 odpowiadają pinom 1–9 listwy J12 na PCB, a J21–J29 pinom 1–9 listwy J21. Numerację wyprowadzeń zasilacza przy montażu należy brać z projektu PCB (PS1: 3 = −Vo, 4 = +Vo), nie z symbolu poglądowego sterownika.
 
-**230 V występuje także na stykach przekaźników K1–K9 i zaciskach J2–J10.** Oddzielić je i ich okablowanie od ESP, 1-Wire oraz RT kotła. Wyjęcie F1 nie odłącza listwy L.
+**230 V występuje także na stykach podłączonych przekaźników i zaciskach odbiorników.** Oddzielić je i ich okablowanie od ESP, 1-Wire oraz RT kotła. Wyjęcie F1 nie odłącza listwy L.
 
 | Płytka | Elementy |
 |---|---|
@@ -48,8 +100,8 @@ Eksport schematu KiCad (arkusz A3, jeden moduł przy rozdzielaczu):
 Połączenia między płytkami:
 
 - Z J30 na płytce AC do ESP i przekaźników: pin 1 = `+5V`, pin 2 = `GND`.
-- `L_OBC`: 9 kabli z listwy L (J21–J29) na COM przekaźników K1–K9.
-- Styki NO przekaźników na zaciskach 2-pin J2–J10 i dalej do siłowników i pompy. Kabel neutralny z listwy N (J12–J20) do zacisku 2-pin siłownika.
+- `L_OBC`: do 8 kabli z listwy L (J21–J28) na COM K1–K8; J29 na K9 tylko w przyszłym wariancie z pompą.
+- Styki NO K1–K8 do pinu 1 zacisków J2–J9, przewody neutralne z J12–J19 do pinu 2. J20 i J29 to rezerwa dla pompy. **J29 pozostaje pod napięciem za F2** nawet bez podłączonej pompy.
 
 ## Przewody
 
@@ -72,7 +124,7 @@ Typ dla 230 V: linka H07V-K (450/750 V), zakończona tulejkami na zaciskach śru
 Zasady:
 
 - Nie łączyć `GND` z `N` ani z `PE`.
-- Płyta montażowa jest metalowa i musi być podłączona do PE. Dystanse pod płytki logiki muszą być nylonowe.
+- W wariancie z metalową płytą montażową połączyć ją z PE i użyć dystansów nylonowych pod płytkami logiki. PE odbiorników wymagających ochrony prowadzić osobno.
 - Kolory na schemacie (oliwkowy, niebieski, czarny, czerwony) służą tylko do czytelności. W instalacji stosuj normowe.
 
 ## Sieci

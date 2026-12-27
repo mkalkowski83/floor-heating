@@ -4,4 +4,5 @@ Heat demand: eBUS from HA (primary) + module contact to enable central heating �
 Pump: reserve the relay channel only in phase 1
 Temperature: two surface-mounted DS18B20 sensors; option A = immersion pockets
 Network: Wi-Fi on the IoT network without WAN access
+Layout: docs/manifold-assembly.pdf · wiring and checks: docs/README-schematic.en.md
 Google Sheets: File → Import → Upload → select the BOM CSV (delimiter: comma)

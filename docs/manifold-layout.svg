@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1188" height="840" viewBox="0 0 1188 840">
+  <title>01 · Rozmieszczenie / Component layout — 300 × 200 mm</title>
+  <desc>Prototyp, widok z góry. Kanał 230 V po lewej i pod U2. WAGO i ESP32 po prawej, osobny kanał DC nad przekaźnikami. RT osobno. Not to scale.</desc>
+  <style>
+    text {font: 18px "DejaVu Sans",sans-serif; fill:#182c41}
+    .h {font-size:26px;font-weight:bold}
+    .b {font-weight:bold}
+    .s {font-size:16px}
+    .mid {text-anchor:middle}
+    .ac {fill:#fff2df;stroke:#a85b17;stroke-width:2}
+    .dc {fill:#e7f6f7;stroke:#14737e;stroke-width:2}
+    .pcb {fill:white;stroke:#344c65;stroke-width:2.5}
+    .rail {stroke:#42566c;stroke-width:2;fill:#e4eaf1}
+    .pin {stroke:#42566c;stroke-width:6;stroke-dasharray:6 6}
+    .bundle {stroke:#14737e;stroke-width:5;fill:none}
+    .wire {stroke:#a85b17;stroke-width:5;fill:none}
+  </style>
+  <defs>
+    <g id="wago">
+      <rect width="142" height="86" rx="6" class="pcb"/>
+      <path d="M11 61H131" stroke="#cc6916" stroke-width="26" stroke-dasharray="20 5"/>
+    </g>
+    <g id="relay">
+      <rect width="60" height="55" rx="4" fill="#e2ecff" stroke="#405e99" stroke-width="2"/>
+      <rect y="62" width="60" height="23" rx="3" class="rail"/>
+      <path d="M6 73.5H60" stroke="#42566c" stroke-width="9" stroke-dasharray="9 11"/>
+    </g>
+  </defs>
+  <rect width="1188" height="840" fill="white"/>
+  <text x="42" y="45" class="h">01   Rozmieszczenie / Layout</text>
+  <text x="1146" y="43" text-anchor="end">300 × 200 mm   ·   Prototyp / Prototype   ·   Bez skali / Not to scale</text>
+  <rect x="54" y="71" width="1080" height="720" rx="9" fill="#f4f7fa" stroke="#435771" stroke-width="3"/>
+
+  <!-- The covered mains duct ends before U3. The two bus strips are not joined. -->
+  <path class="ac" d="M67 90H157V693H731V779H67Z"/>
+  <path d="M146 100V703H716" fill="none" stroke="#b26b30" stroke-width="13" stroke-dasharray="4 11"/>
+  <text transform="translate(110 474) rotate(-90)" class="b mid">230 V AC   ·   25 × 40 mm</text>
+  <path class="wire" d="M27 208H182 M296 135V104H157 M296 378V411H157 M435 674V693"/>
+  <text x="110" y="190" class="mid b">L / N</text>
+  <rect x="182" y="135" width="348" height="243" rx="6" class="pcb"/>
+  <rect x="194" y="145" width="324" height="34" rx="3" fill="#cde3ff" stroke="#2563ad"/>
+  <rect x="194" y="334" width="324" height="34" rx="3" fill="#d4f1da" stroke="#28763a"/>
+  <text x="356" y="169" class="mid b">N   ·   J12–J20</text>
+  <text x="356" y="358" class="mid b">L   ·   F2   ·   J21–J29</text>
+  <rect x="183" y="190" width="53" height="38" class="ac"/>
+  <text x="210" y="216" class="mid b">J1</text>
+  <text x="364" y="221" class="mid b">HLK-10M05</text>
+  <text x="356" y="258" class="mid">F1 · F2 · MOV · PS1</text>
+  <text x="356" y="302" class="mid s">C1 · D1 · R2</text>
+  <rect x="474" y="229" width="56" height="57" class="dc"/>
+  <text x="502" y="254" class="mid b">XH</text>
+  <text x="502" y="275" class="mid s">5 V</text>
+  <path class="bundle" d="M530 244H551V159H585 M530 272H585"/>
+  <g class="mid">
+    <use xlink:href="#wago" x="585" y="116"/>
+    <use xlink:href="#wago" x="585" y="227"/>
+    <use xlink:href="#wago" x="585" y="338"/>
+    <text x="656" y="147" class="b">W1   +5 V</text>
+    <text x="656" y="258" class="b">W2   GND</text>
+    <text x="656" y="369" class="b">W3   +3V3</text>
+  </g>
+  <path class="bundle" d="M727 159H813 M727 270H813 M727 380H755V303H813 M755 380H795"/>
+  <path class="bundle" d="M607 202V214H566V266 M566 278V456 M585 298H572 M560 298H550V456 M727 287H776V297 M776 309V364H795"/>
+  <rect x="813" y="97" width="262" height="224" rx="6" class="pcb"/>
+  <path class="pin" d="M832 120V305 M1056 120V305"/>
+  <rect x="862" y="99" width="164" height="42" rx="4" class="dc"/>
+  <text x="944" y="127" class="mid">Wi-Fi ↑</text>
+  <text x="944" y="190" class="mid b">U1 · ESP32</text>
+  <text x="944" y="223" class="mid">Adapter · C2</text>
+  <rect x="903" y="284" width="82" height="37" class="rail"/>
+  <text x="944" y="309" class="mid">USB</text>
+  <rect x="795" y="357" width="303" height="73" rx="5" class="pcb"/>
+  <text x="946" y="384" class="mid b">XH · 1-Wire · R1</text>
+  <text x="946" y="413" class="mid s">S0 · ESP      S1 · U4      S2 · U5</text>
+  <path class="bundle" d="M1098 395H1157 M615 424V456 M1048 321V339H1111V389 M1111 401V481H1098 M942 430V456"/>
+  <rect x="181" y="456" width="917" height="54" rx="4" class="dc"/>
+  <path d="M189 500H1090" stroke="#14737e" stroke-width="10" stroke-dasharray="4 12"/>
+  <text x="639" y="484" class="mid b">DC · GPIO · 1-Wire     /     15 × 30 mm</text>
+  <path class="bundle" d="M244 510V536 M448 510V536 M884 510V536 M1017 510V536"/>
+  <rect x="181" y="536" width="548" height="138" rx="6" class="pcb"/>
+  <rect x="813" y="536" width="261" height="138" rx="6" class="pcb"/>
+  <path class="pin" d="M225 545H261 M390 545H510 M860 545H908 M1000 545H1036"/>
+  <text x="455" y="572" class="mid b">U2 · K1–K8   /   IN1–IN8</text>
+  <text x="944" y="572" class="mid b">U3 · K9 / K10</text>
+  <g transform="translate(194 582)">
+    <use xlink:href="#relay"/><use xlink:href="#relay" x="66"/>
+    <use xlink:href="#relay" x="132"/><use xlink:href="#relay" x="198"/>
+    <use xlink:href="#relay" x="264"/><use xlink:href="#relay" x="330"/>
+    <use xlink:href="#relay" x="396"/><use xlink:href="#relay" x="462"/>
+    <use xlink:href="#relay" x="662"/><use xlink:href="#relay" x="755"/>
+  </g>
+  <text x="424" y="736" class="mid b">230 V   ·   COM / NO   ·   N</text>
+  <text x="424" y="765" class="mid">J2–J9   ↓   Z1–Z8</text>
+  <path d="M887 674V713H1158 M896 674V706H1158" stroke="#6843a1" stroke-width="3" fill="none"/>
+  <text x="975" y="742" class="mid b">K10 · J11 → RT</text>
+  <text x="975" y="767" class="mid s">K9 · J10   —   rezerwa / spare</text>
+  <text x="594" y="821" class="mid s">Trasy wiązek, nie pinout / Harness routes, not pin positions   ·   L/N: prototyp ≠ PCB rev. D   ·   → 02</text>
+</svg>
