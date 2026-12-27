@@ -19,6 +19,12 @@ Rysunek pokazuje **trasy wiązek, nie szablon wiercenia ani kolejność pinów**
 3. U2 i U3 zamontuj wejściami IN do góry, stykami do dołu. Zaciski J2–J9 umieść przy wyjściu przewodów siłowników, poza korytkiem; J11 i przewód RT osobno z prawej. Nie wyznaczaj numeru kanału na podstawie położenia kostki.
 4. Korytka grzebieniowe z pokrywą (szer. × wys.): **25 × 40 mm** na 230 V z lewej i pod U2, **15 × 30 mm** na DC i GPIO nad przekaźnikami. To wymiary do przymiarki, nie gwarancja pojemności. Sprawdź miejsce na łuki, zdjęcie pokrywy i docelowe osiem obwodów. Jeśli brakuje miejsca, powiększ obudowę zamiast łączyć trasy. Podstawki i opaski mocują wiązki DC; przy wejściu kabli zastosuj niezależne odciążenie.
 
+### Wariant z dostępem do USB od góry
+
+Jeśli wtyk USB koliduje z płytką XH, **obróć ESP32 razem z adapterem o 180° w płaszczyźnie płyty**, jak w prawym dolnym rogu rysunku. Nie odwracaj samego modułu w podstawce: piny zasilania trafiłyby na inne styki. Numery GPIO się nie zmieniają. Przewody podłączaj według nadruków, nie według strony adaptera.
+
+Przed wierceniem przymierz wtyk i łuk kabla przy górnej ściance. Antena będzie teraz skierowana ku XH, więc zostaw przy niej wolne miejsce bez przewodów i miedzi. W razie potrzeby przesuń XH i sprawdź zasięg Wi-Fi przy zamkniętej obudowie. Przed podłączeniem USB odłącz zasilanie sieciowe i zewnętrzne 5 V.
+
 ## Połączenia prototypu — faza 1
 
 ![Rozdział zasilania W1–W3, GPIO do IN, rezystor 1-Wire, styki siłowników i odseparowany RT](manifold-wiring.svg)

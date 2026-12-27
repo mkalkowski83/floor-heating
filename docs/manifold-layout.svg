@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1188" height="840" viewBox="0 0 1188 840">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1386" height="980" viewBox="-99 0 1386 980">
   <title>01 · Rozmieszczenie / Component layout — 300 × 200 mm</title>
-  <desc>Prototyp, widok z góry. Kanał 230 V po lewej i pod U2. WAGO i ESP32 po prawej, osobny kanał DC nad przekaźnikami. RT osobno. Not to scale.</desc>
+  <desc>Prototyp, widok z góry. Kanał 230 V po lewej i pod U2. WAGO i ESP32 po prawej, osobny kanał DC nad przekaźnikami. RT osobno. Wariant: obróć ESP32 razem z podstawką o 180°, USB do góry. Not to scale.</desc>
   <style>
     text {font: 18px "DejaVu Sans",sans-serif; fill:#182c41}
     .h {font-size:26px;font-weight:bold}
@@ -14,6 +14,7 @@
     .pin {stroke:#42566c;stroke-width:6;stroke-dasharray:6 6}
     .bundle {stroke:#14737e;stroke-width:5;fill:none}
     .wire {stroke:#a85b17;stroke-width:5;fill:none}
+    .rt {stroke:#6843a1;stroke-width:3;fill:none}
   </style>
   <defs>
     <g id="wago">
@@ -26,9 +27,9 @@
       <path d="M6 73.5H60" stroke="#42566c" stroke-width="9" stroke-dasharray="9 11"/>
     </g>
   </defs>
-  <rect width="1188" height="840" fill="white"/>
-  <text x="42" y="45" class="h">01   Rozmieszczenie / Layout</text>
-  <text x="1146" y="43" text-anchor="end">300 × 200 mm   ·   Prototyp / Prototype   ·   Bez skali / Not to scale</text>
+  <rect x="-99" width="1386" height="980" fill="white"/>
+  <text x="-45" y="45" class="h">01   Rozmieszczenie / Layout</text>
+  <text x="1233" y="43" text-anchor="end">300 × 200 mm   ·   Prototyp / Prototype   ·   Bez skali / Not to scale</text>
   <rect x="54" y="71" width="1080" height="720" rx="9" fill="#f4f7fa" stroke="#435771" stroke-width="3"/>
 
   <!-- The covered mains duct ends before U3. The two bus strips are not joined. -->
@@ -91,8 +92,38 @@
   </g>
   <text x="424" y="736" class="mid b">230 V   ·   COM / NO   ·   N</text>
   <text x="424" y="765" class="mid">J2–J9   ↓   Z1–Z8</text>
-  <path d="M887 674V713H1158 M896 674V706H1158" stroke="#6843a1" stroke-width="3" fill="none"/>
+  <path d="M887 674V713H1158 M896 674V706H1158" class="rt"/>
   <text x="975" y="742" class="mid b">K10 · J11 → RT</text>
   <text x="975" y="767" class="mid s">K9 · J10   —   rezerwa / spare</text>
   <text x="594" y="821" class="mid s">Trasy wiązek, nie pinout / Harness routes, not pin positions   ·   L/N: prototyp ≠ PCB rev. D   ·   → 02</text>
+  <g transform="translate(-45 840)">
+    <title>Legenda tras i oznaczeń / Routes and references</title>
+    <path d="M0 0H1278 M868 12V116" stroke="#bac9d9" stroke-width="2"/>
+    <text x="0" y="32" class="b">Legenda / Key</text>
+    <path d="M172 26H212" class="wire"/>
+    <text x="224" y="32">230 V AC</text>
+    <path d="M342 26H382" class="bundle"/>
+    <text x="394" y="32">DC · GPIO · 1-Wire</text>
+    <path d="M590 23H630 M590 30H630" class="rt"/>
+    <text x="642" y="32">RT · kocioł / boiler</text>
+    <text x="0" y="70"><tspan class="b">W</tspan> · WAGO 221-415</text>
+    <text x="267" y="70"><tspan class="b">J</tspan> · zacisk / terminal</text>
+    <text x="527" y="70"><tspan class="b">S0–S2</tspan> · złącza XH / XH headers</text>
+    <text x="0" y="106"><tspan class="b">K</tspan> · przekaźnik / relay</text>
+    <text x="267" y="106"><tspan class="b">Z</tspan> · siłownik / actuator</text>
+    <text x="527" y="106"><tspan class="b">U4 / U5</tspan> · sondy / probes</text>
+    <g transform="translate(894 14)">
+      <title>Wariant USB u góry / Optional top USB access</title>
+      <rect width="114" height="104" rx="5" class="pcb"/>
+      <path d="M9 11V94 M105 11V94" class="pin"/>
+      <rect x="24" width="66" height="29" rx="3" class="rail"/>
+      <rect x="20" y="75" width="74" height="29" rx="3" class="dc"/>
+      <text x="57" y="21" class="mid s b">USB ↑</text>
+      <text x="57" y="59" class="mid b">U1</text>
+      <text x="57" y="96" class="mid s">Wi-Fi ↓</text>
+      <text x="136" y="22" class="b">Wariant / Option</text>
+      <text x="136" y="57">ESP32 + adapter · 180°</text>
+      <text x="136" y="90">USB u góry / USB at top</text>
+    </g>
+  </g>
 </svg>

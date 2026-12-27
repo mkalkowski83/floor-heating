@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1188" height="840" viewBox="0 0 1188 840">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1386" height="980" viewBox="-99 0 1386 980">
   <title>02 · Połączenia / Wiring — ESP32, WAGO 221-415, DS18B20, K1–K10</title>
   <desc>Three separate five-port connectors distribute +5 V, ground and +3.3 V. Relay inputs and 1-Wire connect directly to U1. Valves use K1–K8; K9 spare, K10 dry contact only.</desc>
   <style>
@@ -22,9 +22,9 @@
       </g>
     </g>
   </defs>
-  <rect width="1188" height="840" fill="white"/>
-  <text x="39" y="45" class="h">02   Połączenia / Wiring</text>
-  <text x="1147" y="43" text-anchor="end">WAGO 221-415   ·   4 + 5 + 4   ·   13 końców / wire ends</text>
+  <rect x="-99" width="1386" height="980" fill="white"/>
+  <text x="-45" y="45" class="h">02   Połączenia / Wiring</text>
+  <text x="1233" y="43" text-anchor="end">WAGO 221-415   ·   4 + 5 + 4   ·   13 końców / wire ends</text>
 
   <!-- Each vertical bus is a separate connector. Port 1 is the incoming lead. -->
   <rect x="39" y="69" width="358" height="220" rx="10" class="panel"/>
@@ -85,7 +85,8 @@
     <path d="M734 405H1002" color="#ad5705"/>
     <path d="M734 479H1002" color="#14737e"/>
     <path d="M734 517H1002" color="#334155"/>
-    <path d="M789 405V479" color="#334155"/>
+    <path d="M789 405V421" color="#ad5705"/>
+    <path d="M789 463V479" color="#14737e"/>
   </g>
   <circle cx="789" cy="405" r="5" fill="#ad5705"/>
   <circle cx="789" cy="479" r="5" fill="#14737e"/>
@@ -114,4 +115,30 @@
   <text x="806" y="728">K10 · COM →   J11.2   →   RT</text>
   <text x="806" y="775" class="s">K9 / J10   —   rezerwa / spare</text>
   <text x="594" y="821" class="mid s">Prototyp / Prototype   ·   Oznaczenia sterownika / Controller references   ·   Sprawdź izolację / Verify isolation</text>
+  <g transform="translate(-45 840)">
+    <title>Legenda napięć, sygnałów i styków / Voltages, signals and contacts</title>
+    <path d="M0 0H1278" stroke="#bac9d9" stroke-width="2"/>
+    <text x="0" y="32" class="b">Legenda / Key</text>
+    <path d="M172 26H214" class="line" color="#b63235"/>
+    <text x="226" y="32">+5 V</text>
+    <path d="M300 26H342" class="line" color="#334155"/>
+    <text x="354" y="32">GND</text>
+    <path d="M426 26H468" class="line" color="#ad5705"/>
+    <text x="480" y="32">+3V3</text>
+    <path d="M558 26H600" class="line" color="#14737e"/>
+    <text x="612" y="32">GPIO / DQ</text>
+    <path d="M738 26H780" class="line" color="#8b491b"/>
+    <text x="792" y="32">230 V AC</text>
+    <rect x="940" y="15" width="42" height="22" rx="4" fill="#f4f0ff" stroke="#69419c" stroke-width="2"/>
+    <text x="994" y="32">RT · suchy styk / dry contact</text>
+    <circle cx="9" cy="65" r="6" class="dot" color="#334155"/>
+    <text x="28" y="71">Port WAGO / WAGO port</text>
+    <circle cx="326" cy="65" r="5" fill="#14737e"/>
+    <text x="345" y="71">Węzeł / Junction</text>
+    <text x="558" y="71"><tspan class="b">W3.4</tspan> · W3, port 4</text>
+    <text x="940" y="71"><tspan class="b">LOW</tspan> · 0 załącza / 0 = ON</text>
+    <text x="0" y="109"><tspan class="b">COM</tspan> · wspólny / common</text>
+    <text x="317" y="109"><tspan class="b">NO</tspan> · normalnie otwarty / normally open</text>
+    <text x="788" y="109"><tspan class="b">NC</tspan> · normalnie zamknięty / normally closed</text>
+  </g>
 </svg>

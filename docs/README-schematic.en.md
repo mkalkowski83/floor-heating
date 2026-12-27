@@ -21,6 +21,12 @@ The drawing shows **harness routes, not a drilling template or pin order**. With
 3. Orient U2 and U3 with IN headers up and contacts down. Place J2–J9 outside the duct near the actuator cable exit. Keep J11 and RT wiring separate on the right. Identify relay channels by markings, not physical order.
 4. Use separate covered slotted ducts (width × height): **25 × 40 mm** for mains on the left and below U2, **15 × 30 mm** for DC and GPIO above the relays. Trial sizes only: check bend space, cover removal and capacity for eight circuits. Enlarge the enclosure if needed rather than combining routes. Use mounts and ties for DC harnesses and independent strain relief at cable entries.
 
+### Optional USB access from the top
+
+If the XH board obstructs the USB plug, **rotate the ESP32 and its adapter together by 180° in the plane of the plate**, as shown in the lower-right inset. Do not reverse the ESP32 in its socket: its power pins would land on different contacts. GPIO numbers stay the same. Follow the terminal labels, not the side of the adapter.
+
+Before drilling, check clearance for the plug and cable bend at the top wall. The antenna now faces the XH board. Keep copper and wires clear of it, move the XH board if needed and check Wi-Fi reception with the enclosure closed. Disconnect mains and external 5 V before connecting USB.
+
 ## Prototype wiring — phase 1
 
 ![W1–W3 power distribution, GPIO to IN, 1-Wire pull-up, actuator contacts and separate RT circuit](manifold-wiring.svg)
