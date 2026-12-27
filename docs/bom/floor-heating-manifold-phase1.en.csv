@@ -1,52 +1,51 @@
-No.,Category,Item,Specification / notes,Qty,Unit,Phase,Status,Est. price (PLN),Link / supplier,Notes
-1,Control,ESP32 DevKit V1,"U1. VIN from AC board +5 V. GPIO 16, 17, 18, 19, 21, 22, 23, 25 = valves; 26 = pump; 27 = HD; 4 = 1-Wire.",1,pc,Purchased,Purchased,,,Active low. Do not use USB power and HLK +5 V simultaneously when programming.
-2,Control,8-channel 5 V relay module,"U2. Optocouplers, remove JD-VCC–VCC jumper. 10 A NO contacts. K1–K8 drive 230 V NC actuators.",1,pc,Purchased,Purchased,,,VCC next to IN = 3.3 V from ESP. Coils use +5 V (JD-VCC).
-3,Control,2-channel 5 V relay module,"U3. Same type as U2. K9 pump (spare), K10 RT dry contact.",1,pc,Purchased,Purchased,,,No 230 V on K10. Do not use Burner off.
-4,AC supply,HLK-10M05,"PS1. 5 V / 2 A / 10 W, 85–264 V AC.",1,pc,Purchased,Purchased,,,Neither the HLK-PM01 (3 W) nor the HLK-2M05 used in the tank monitor can supply ten coils.
-5,AC supply,T1A time-delay fuse + PTF/15 + BS140,"F1. HLK branch only; upstream of the module. 5 × 20 mm, 250 V AC. Straight leads, 22.6 mm pitch, Ø1.5 mm holes.",1,set,Buy,To purchase,,,Open IP00 holder. Include a separate BS140 cover. Isolate mains before replacing the fuse.
-6,AC supply,"MOV varistor, L–N","Across the HLK input on the AC board. 275 V AC, typically 10D471K or 14D471K.",1,pc,Buy,To purchase,,,For rev D of the HLK PCB use RV1 Bourns MOV-10D561K instead of the prototyping board part.
-7,AC supply,"2-pole screw terminal, L/N",AC board input.,1,pc,Buy,To purchase,,,Like J1 on the tank monitor AC board. This is the module's 230 V input.
-8,AC supply,"2-pin XH output and harness, +5 V / GND",Existing white connector and harness on the HLK board. Rev D J30: JST B2B-XH-A + XHP-2 + 2 × SXH-001T-P0.6N.,1,pc,Purchased,Purchased,,,"Rev D: 1 = +5 V (red), 2 = GND (black). Verify polarity on the prototype."
-9,AC supply,AC prototyping board,"AC board with HLK, F1, F2, MOV, J1, +5 V/GND output and L/N blocks. Alternative: HLK PCB rev D, 130 × 90 mm.",1,pc,Buy,To purchase,,,"For rev D use docs/kicad/hlk-10m05/README.en.md for holders, terminals, RV1 and C3. Maintain mains isolation at the relays and load terminals too."
-10,AC supply,100 nF / 50 V ceramic capacitor,"Axial monolithic. C1 at HLK (PS1) +5 V/GND output, C2 near ESP (U1) VIN. Not X2; 5 V only.",2,pc,Buy,To purchase,,https://allegro.pl/oferta/kondensator-monolityczny-100nf-50v-osiowy-10szt-12324094122,Pack of 10. Not for 230 V; not an X2 capacitor.
-11,AC supply,3 mm red LED,"D1. Lights when HLK supplies +5 V. Anode via R2 to +5 V, cathode to GND.",1,pc,Buy,To purchase,,,One LED per supply. The relay channels have their own LEDs.
-12,AC supply,1 kΩ resistor,D1 series resistor R2. About 3 mA LED current at 5 V.,1,pc,Buy,To purchase,,,0.25 W is sufficient.
-13,Loads,T2A time-delay fuse + PTF/15 + BS140,"F2. L_OBC live feed to valve actuators and pump. 5 × 20 mm, 250 V AC. Straight leads, 22.6 mm pitch, Ø1.5 mm holes.",1,set,Buy,To purchase,,,Open IP00 holder. Include a separate BS140 cover. Isolate mains before replacing the fuse.
-14,Loads,9-way N_OBC screw terminal block,J12–J19 to J2–J9 pin 2; J20 to J10.2 (pump spare). Rev D: J12 pins 1–9 share a PCB trace to incoming N.,1,set,Buy,To purchase,,https://www.phoenixcontact.com/pl-pl/produkty/zacisk-plytki-drukowanej-nie-wtykowy-mkds-15-9-508-1715815,"Rev D: Phoenix Contact MKDS 1,5/9-5,08 (1715815). No extra jumper."
-15,Loads,9-way L_OBC screw terminal block,J21–J28 to K1–K8 COM; J29 to K9 COM (pump spare). Rev D: J21 pins 1–9 share a trace after F2. Excludes K10/RT.,1,set,Buy,To purchase,,https://www.phoenixcontact.com/pl-pl/produkty/zacisk-plytki-drukowanej-nie-wtykowy-mkds-15-9-508-1715815,"Rev D: Phoenix Contact MKDS 1,5/9-5,08 (1715815). No extra jumper. Unswitched live, not NO."
-16,Loads,2-pole actuator screw terminal,"J2–J9. Pin 1 = relay NO, pin 2 = wire to N block.",8,pc,Buy,To purchase,,,Connect three or four loops in phase 1. Fit terminals for all eight.
-17,Loads,2-pole pump screw terminal,"J10. Pin 1 = K9 NO, pin 2 = N block.",1,pc,Buy,To purchase,,,Do not buy the pump or hydraulic separator in phase 1.
-18,Loads,2-pole RT screw terminal,J11. NO–COM dry contact to boiler RT on the VC 15CS/1-5.,1,pc,Buy,To purchase,,,No 230 V. Do not use Burner off.
-19,Actuators,230 V NC thermal actuator,Match the manifold thread (often M30×1.5). NC: energised = valve open.,4,pc,Buy,To purchase,,,Up to eight eventually.
-20,Wiring,HD cable to Vaillant,Module dry contact to RT.,1,set,Buy,To purchase,,,eBUS remains the primary heat demand path.
-21,Wiring,"Mains and 1-Wire cables, ferrules and markers","230 V: 0.75–1.5 mm². Up to eight L feeds to K1–K8 COM, eight switched outputs and eight N to J2–J9. Include 1-Wire cable, ferrules and markers.",1,set,Buy,To purchase,,,HLK harness: item 8. DC and GPIO wires: items 39–41.
-22,Enclosure,Controller enclosure,"Houses the AC board (HLK, 230 V terminals) and controller board (ESP, relays, 1-Wire). Separate mains from logic.",1,pc,Buy,To purchase,,,"IP65 for damp boiler rooms. HLK and 230 V terminals on one side, ESP on the other. Relays at the boundary: 230 V screw terminals and 5 V headers."
-23,Temperature,"DS18B20 probe, approx. Ø6 mm","U4 manifold flow, U5 return. 1–2 m cable.",2,pc,Buy,To purchase,,,Surface mount on manifold headers.
-24,Temperature,Surface mounting,"Straps, thermal compound and insulation.",2,set,Buy,To purchase,,,Default mounting method.
-25,Temperature,4.7 kΩ resistor,R1. 1-Wire bus pull-up to 3.3 V.,1,pc,Buy,To purchase,,,
-26,Installation,RCBO for the controller circuit,"1P+N, 30 mA type A. Electrician to specify current rating. Fit in the distribution board, not on the AC board.",1,pc,Buy,To confirm,,,Does not replace F1 or F2.
-27,Temperature (optional),G½″ immersion pocket,"Ø7–8 mm, length 100–120 mm. Confirm manifold thread.",2,pc,Optional,Option A,,,Instead of surface mounting.
-28,Temperature (optional),Thread adapter,Use if the manifold header plug is not G½″.,0,pc,Optional,Per manifold,,,
-29,Temperature (optional),Retain the manifold drain,Use a tee or second drain if the pocket occupies the only drain port.,0,set,Optional,Per manifold,,,
-30,Reserved,Secondary pump and hydraulic separator,"K9, J10 and J29 are included. Do not buy the pump yet.",0,—,Do not buy,N/A,,,Separate decision with the heating installer.
-31,Excluded,Zigbee on the controller,Rejected. The module uses Wi-Fi on an IoT network without WAN access.,0,—,Do not buy,Do not buy,,,
-32,Future,Downstairs module,"Repeat the upstairs purchases, including the AC board.",0,—,Deferred,Deferred,,,
-33,Wiring,WAGO 221-415 connector,"Three separate connectors: W1 +5 V (4 wires), W2 GND (5), W3 +3.3 V (4). One wire per port.",3,pc,Buy,To purchase,,,13 wire ends with common ground on each relay module and one S0–S2 sensor breakout.
-34,Wiring,WAGO 221-415 mounting holder,Screw to the mounting plate. One holder per five-port connector.,3,pc,Buy,To purchase,,,
-35,Wiring,Dupont 1×10 female housing,"2.54 mm pitch. U2: GND, IN1–IN8, VCC.",1,pc,Buy,To purchase,,,Leave GND empty if common with GND by JD-VCC. Check continuity and pin order.
-36,Wiring,Dupont 1×4 female housing,"2.54 mm pitch. U3: GND, IN1, IN2, VCC.",1,pc,Buy,To purchase,,,Leave GND empty if common with GND by JD-VCC. Check continuity and pin order.
-37,Wiring,Dupont 1×3 female housing,2.54 mm pitch. U2 and U3 coil supplies: populate only JD-VCC (+5 V) and GND.,2,pc,Buy,To purchase,,,Remove the JD-VCC–VCC jumpers. Leave VCC empty on these plugs.
-38,Wiring,Dupont female crimp contacts,For 2.54 mm housings in items 35–37. Match AWG22 and AWG24 conductors and insulation diameters.,30,pc,Buy,To purchase,,,With common grounds: 16 contacts (9 + 3 + 2 × 2) plus 14 spares. Low-voltage DC only.
-39,Wiring,Red AWG22 stranded wire,0.33 mm². +5 V from connector to ESP VIN and both JD-VCC inputs.,2,m,Buy,To purchase,,,Keep +5 V off GPIO and VCC next to IN.
-40,Wiring,Black AWG22 stranded wire,0.33 mm². GND from connector to ESP and both relay modules.,2,m,Buy,To purchase,,,Keep GND separate from N and PE.
-41,Wiring,Multicolour AWG24 stranded wire,Assortment for 10 GPIO lines and +3.3 V wiring. Measure runs on the 30 × 20 cm plate.,1,set,Buy,To purchase,,,Use ferrules suited to the ESP32 adapter terminals.
-42,Enclosure,Self-adhesive cable tie mounts,Secure control and DC supply wiring to the plate.,10,pc,Buy,To purchase,,,Not a substitute for mains cable strain relief.
-43,Enclosure,25 × 40 mm slotted duct,"With cover, 2 m length to cut. Mains only, at left and below U2. Check fit for eight circuits.",1,pc,Buy,To purchase,,,"Route GPIO, DC power and RT outside this duct."
-44,Enclosure,15 × 30 mm slotted duct,"With cover. Separate DC, GPIO and 1-Wire route above U2 and U3. Measure to fit.",1,set,Buy,To purchase,,,
-45,Enclosure,Cable ties for DC wiring,For mounts in item 42. Match tie width to mount.,10,pc,Buy,To purchase,,,
-46,Enclosure,300 × 200 mm mounting plate,Prefer insulating material without copper. The existing single-sided laminate has a conductive back.,1,pc,Buy,To confirm,,,Have an electrician assess insulation and shock protection before using copper-clad laminate.
-47,Enclosure,Insulating standoffs and screws,"HLK, U1 adapter, U2, U3 and XH board. Check hole sizes, solder clearance and operating temperature.",1,set,Buy,To purchase,,,Acrylic or nylon subject to rating checks. Spacers alone do not ensure insulation.
-48,Control,ESP32 screw-terminal adapter,Socket for U1. Leave USB accessible and the antenna clear.,1,pc,Purchased,Purchased,,,
-49,Temperature,Prototyping board with 3 XH headers,"1-Wire breakout: S0 to controller, S1 to U4, S2 to U5. R1 from item 25 between DQ and +3.3 V.",1,pc,Purchased,Purchased,,,
-50,Temperature,XH cable assemblies for S0–S2,"Three contacts each: VDD, GND, DQ. Match housing pitch and pin count to headers and contacts to wires.",3,set,Buy,To purchase,,,Nine contacts total. Not the two-pin XH from item 8.
-51,Enclosure,Cable entries and strain relief,For enclosure in item 22. Match count and size to cable diameters and required ingress protection.,1,set,Buy,To purchase,,,
+No.,Category,Item,Specification / notes,Qty,Unit,Status,Est. price (PLN),Link / supplier,Notes
+1,Control,ESP32 DevKit V1,"U1. VIN from AC board +5 V. GPIO 16, 17, 18, 19, 21, 22, 23, 25 = valves; 26 = pump; 27 = HD; 4 = 1-Wire.",1,pc,Purchased,,,Active low. Do not use USB power and HLK +5 V simultaneously when programming.
+2,Control,8-channel 5 V relay module,"U2. Optocouplers, remove JD-VCC–VCC jumper. 10 A NO contacts. K1–K8 drive 230 V NC actuators.",1,pc,Purchased,,,VCC next to IN = 3.3 V from ESP. Coils use +5 V (JD-VCC).
+3,Control,2-channel 5 V relay module,"U3. Same type as U2. K9 pump (spare), K10 RT dry contact.",1,pc,Purchased,,,No 230 V on K10. Do not use Burner off.
+4,AC supply,HLK-10M05,"PS1. 5 V / 2 A / 10 W, 85–264 V AC.",1,pc,Purchased,,,Neither the HLK-PM01 (3 W) nor the HLK-2M05 used in the tank monitor can supply ten coils.
+5,AC supply,T1A time-delay fuse + PTF/15 + BS140,"F1. HLK branch only; upstream of the module. 5 × 20 mm, 250 V AC. Straight leads, 22.6 mm pitch, Ø1.5 mm holes.",1,set,Purchased,,,Open IP00 holder. Include a separate BS140 cover. Isolate mains before replacing the fuse.
+6,AC supply,"MOV varistor, L–N","Across the HLK input on the AC board. 275 V AC, typically 10D471K or 14D471K.",1,pc,To purchase,,,For rev D of the HLK PCB use RV1 Bourns MOV-10D561K instead of the prototyping board part.
+7,AC supply,"2-pole screw terminal, L/N",AC board input.,1,pc,Purchased,,,Like J1 on the tank monitor AC board. This is the module's 230 V input.
+8,AC supply,"2-pin XH output and harness, +5 V / GND",Existing white connector and harness on the HLK board. Rev D J30: JST B2B-XH-A + XHP-2 + 2 × SXH-001T-P0.6N.,1,pc,Purchased,,,"Rev D: 1 = +5 V (red), 2 = GND (black). Verify polarity on the prototype."
+9,AC supply,AC prototyping board,"AC board with HLK, F1, F2, MOV, J1, +5 V/GND output and L/N blocks. Alternative: HLK PCB rev D, 130 × 90 mm.",1,pc,To purchase,,,"For rev D use docs/kicad/hlk-10m05/README.en.md for holders, terminals, RV1 and C3. Maintain mains isolation at the relays and load terminals too."
+10,AC supply,100 nF / 50 V ceramic capacitor,"Axial monolithic. C1 at HLK (PS1) +5 V/GND output, C2 near ESP (U1) VIN. Not X2; 5 V only.",2,pc,Purchased,,https://allegro.pl/oferta/kondensator-monolityczny-100nf-50v-osiowy-10szt-12324094122,Pack of 10. Not for 230 V; not an X2 capacitor.
+11,AC supply,3 mm red LED,"D1. Lights when HLK supplies +5 V. Anode via R2 to +5 V, cathode to GND.",1,pc,Purchased,,,One LED per supply. The relay channels have their own LEDs.
+12,AC supply,1 kΩ resistor,D1 series resistor R2. About 3 mA LED current at 5 V.,1,pc,Purchased,,,0.25 W is sufficient.
+13,Loads,T2A time-delay fuse + PTF/15 + BS140,"F2. L_OBC live feed to valve actuators and pump. 5 × 20 mm, 250 V AC. Straight leads, 22.6 mm pitch, Ø1.5 mm holes.",1,set,Purchased,,,Open IP00 holder. Include a separate BS140 cover. Isolate mains before replacing the fuse.
+14,Loads,9-way N_OBC screw terminal block,J12–J19 to J2–J9 pin 2; J20 to J10.2 (pump spare). Rev D: J12 pins 1–9 share a PCB trace to incoming N.,1,set,Purchased,,https://www.phoenixcontact.com/pl-pl/produkty/zacisk-plytki-drukowanej-nie-wtykowy-mkds-15-9-508-1715815,"Rev D: Phoenix Contact MKDS 1,5/9-5,08 (1715815). No extra jumper."
+15,Loads,9-way L_OBC screw terminal block,J21–J28 to K1–K8 COM; J29 to K9 COM (pump spare). Rev D: J21 pins 1–9 share a trace after F2. Excludes K10/RT.,1,set,Purchased,,https://www.phoenixcontact.com/pl-pl/produkty/zacisk-plytki-drukowanej-nie-wtykowy-mkds-15-9-508-1715815,"Rev D: Phoenix Contact MKDS 1,5/9-5,08 (1715815). No extra jumper. Unswitched live, not NO."
+16,Loads,2-pole actuator screw terminal,"J2–J9. Pin 1 = relay NO, pin 2 = wire to N block.",8,pc,Purchased,,,Connect three or four loops in phase 1. Fit terminals for all eight.
+17,Loads,2-pole pump screw terminal,"J10. Pin 1 = K9 NO, pin 2 = N block.",1,pc,Purchased,,,Do not buy the pump or hydraulic separator in phase 1.
+18,Loads,2-pole RT screw terminal,J11. NO–COM dry contact to boiler RT on the VC 15CS/1-5.,1,pc,Purchased,,,No 230 V. Do not use Burner off.
+19,Actuators,230 V NC thermal actuator,Match the manifold thread (often M30×1.5). NC: energised = valve open.,4,pc,To purchase,,,Up to eight eventually.
+20,Wiring,HD cable to Vaillant,Module dry contact to RT.,1,set,To purchase,,,eBUS remains the primary heat demand path.
+21,Wiring,"Mains and 1-Wire cables, ferrules and markers","230 V: 0.75–1.5 mm². Up to eight L feeds to K1–K8 COM, eight switched outputs and eight N to J2–J9. Include 1-Wire cable, ferrules and markers.",1,set,To purchase,,,HLK harness: item 8. DC and GPIO wires: items 39–41.
+22,Enclosure,Controller enclosure,"Houses the AC board (HLK, 230 V terminals) and controller board (ESP, relays, 1-Wire). Separate mains from logic.",1,pc,To purchase,,,"IP65 for damp boiler rooms. HLK and 230 V terminals on one side, ESP on the other. Relays at the boundary: 230 V screw terminals and 5 V headers."
+23,Temperature,"DS18B20 probe, approx. Ø6 mm","U4 manifold flow, U5 return. 1–2 m cable.",2,pc,To purchase,,,Surface mount on manifold headers.
+24,Temperature,Surface mounting,"Straps, thermal compound and insulation.",2,set,Purchased,,,Default mounting method.
+25,Temperature,4.7 kΩ resistor,R1. 1-Wire bus pull-up to 3.3 V.,1,pc,Purchased,,,
+27,Temperature (optional),G½″ immersion pocket,"Ø7–8 mm, length 100–120 mm. Confirm manifold thread.",2,pc,Option A,,,Instead of surface mounting.
+28,Temperature (optional),Thread adapter,Use if the manifold header plug is not G½″.,0,pc,Per manifold,,,
+29,Temperature (optional),Retain the manifold drain,Use a tee or second drain if the pocket occupies the only drain port.,0,set,Per manifold,,,
+30,Reserved,Secondary pump and hydraulic separator,"K9, J10 and J29 are included. Do not buy the pump yet.",0,—,N/A,,,Separate decision with the heating installer.
+31,Excluded,Zigbee on the controller,Rejected. The module uses Wi-Fi on an IoT network without WAN access.,0,—,Do not buy,,,
+32,Future,Downstairs module,"Repeat the upstairs purchases, including the AC board.",0,—,Deferred,,,
+33,Wiring,WAGO 221-415 connector,"Three separate connectors: W1 +5 V (4 wires), W2 GND (5), W3 +3.3 V (4). One wire per port.",3,pc,Purchased,,,13 wire ends with common ground on each relay module and one S0–S2 sensor breakout.
+34,Wiring,WAGO 221-415 mounting holder,Screw to the mounting plate. One holder per five-port connector.,3,pc,To purchase,,,
+35,Wiring,Dupont 1×10 female housing,"2.54 mm pitch. U2: GND, IN1–IN8, VCC.",1,pc,To purchase,,,Leave GND empty if common with GND by JD-VCC. Check continuity and pin order.
+36,Wiring,Dupont 1×4 female housing,"2.54 mm pitch. U3: GND, IN1, IN2, VCC.",1,pc,To purchase,,,Leave GND empty if common with GND by JD-VCC. Check continuity and pin order.
+37,Wiring,Dupont 1×3 female housing,2.54 mm pitch. U2 and U3 coil supplies: populate only JD-VCC (+5 V) and GND.,2,pc,To purchase,,,Remove the JD-VCC–VCC jumpers. Leave VCC empty on these plugs.
+38,Wiring,Dupont female crimp contacts,For 2.54 mm housings in items 35–37. Match AWG22 and AWG24 conductors and insulation diameters.,30,pc,To purchase,,,With common grounds: 16 contacts (9 + 3 + 2 × 2) plus 14 spares. Low-voltage DC only.
+39,Wiring,Red AWG22 stranded wire,0.33 mm². +5 V from connector to ESP VIN and both JD-VCC inputs.,2,m,Purchased,,,Keep +5 V off GPIO and VCC next to IN.
+40,Wiring,Black AWG22 stranded wire,0.33 mm². GND from connector to ESP and both relay modules.,2,m,Purchased,,,Keep GND separate from N and PE.
+41,Wiring,Multicolour AWG24 stranded wire,Assortment for 10 GPIO lines and +3.3 V wiring. Measure runs on the 30 × 20 cm plate.,1,set,To purchase,,,Use ferrules suited to the ESP32 adapter terminals.
+42,Enclosure,Self-adhesive cable tie mounts,Secure control and DC supply wiring to the plate.,10,pc,To purchase,,,Not a substitute for mains cable strain relief.
+43,Enclosure,25 × 40 mm slotted duct,"With cover, 2 m length to cut. Mains only, at left and below U2. Check fit for eight circuits.",1,pc,To purchase,,,"Route GPIO, DC power and RT outside this duct."
+44,Enclosure,15 × 30 mm slotted duct,"With cover. Separate DC, GPIO and 1-Wire route above U2 and U3. Measure to fit.",1,set,To purchase,,,
+45,Enclosure,Cable ties for DC wiring,For mounts in item 42. Match tie width to mount.,10,pc,To purchase,,,
+46,Enclosure,300 × 200 mm mounting plate,Prefer insulating material without copper. The existing single-sided laminate has a conductive back.,1,pc,To confirm,,,Have an electrician assess insulation and shock protection before using copper-clad laminate.
+47,Enclosure,Insulating standoffs and screws,"HLK, U1 adapter, U2, U3 and XH board. Check hole sizes, solder clearance and operating temperature.",1,set,To purchase,,,Acrylic or nylon subject to rating checks. Spacers alone do not ensure insulation.
+48,Control,ESP32 screw-terminal adapter,Socket for U1. Leave USB accessible and the antenna clear.,1,pc,Purchased,,,
+49,Temperature,Prototyping board with 3 XH headers,"1-Wire breakout: S0 to controller, S1 to U4, S2 to U5. R1 from item 25 between DQ and +3.3 V.",1,pc,Purchased,,,
+50,Temperature,XH cable assemblies for S0–S2,"Three contacts each: VDD, GND, DQ. Match housing pitch and pin count to headers and contacts to wires.",3,set,Purchased,,,Nine contacts total. Not the two-pin XH from item 8.
+51,Enclosure,Cable entries and strain relief,For enclosure in item 22. Match count and size to cable diameters and required ingress protection.,1,set,To purchase,,,
