@@ -28,7 +28,6 @@ Lp,Kategoria,Element,Spec / uwagi,Ilość,Jedn.,Status,Szac. cena (PLN),Link / s
 28,Temperatura (opcja),Redukcja gwintu,Gdy korek belki nie jest G½″.,0,szt.,wg rozdzielacza,,,
 29,Temperatura (opcja),Zachowanie spustu belki,"Trójnik albo drugi spust, jeśli tuleja zajmuje jedyny.",0,kpl.,wg rozdzielacza,,,
 30,Rezerwa,Pompa wtórna i sprzęgło,"Kanał K9, J10 i J29 są na liście. Samej pompy nie kupować.",0,—,n/d,,,Osobna decyzja z hydraulikiem.
-32,Docelowo,Moduł dół,"Kopia pozycji kupowanych dla modułu góra, łącznie z płytką AC.",0,—,odłożone,,,
 33,Przyłącza,Złączka WAGO 221-415,"Trzy oddzielne złączki: W1 +5 V (4 żyły), W2 GND (5), W3 +3,3 V (4). Jedna żyła na miejsce.",3,szt.,kupiony,,,13 końców przy wspólnym GND na każdym module i rozgałęźniku sond S0–S2.
 34,Przyłącza,Uchwyt do WAGO 221-415,"Do przykręcenia do płyty montażowej, po jednym na złączkę 5-przewodową.",3,szt.,do zakupu,,,
 35,Przyłącza,Obudowa żeńska Dupont 1×10,"Raster 2,54 mm. U2: GND, IN1–IN8, VCC.",1,szt.,do zakupu,,,"GND pusty, jeśli wspólny z GND przy JD-VCC. Sprawdź ciągłość i kolejność pinów."
