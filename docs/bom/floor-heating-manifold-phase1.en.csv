@@ -28,8 +28,6 @@ No.,Category,Item,Specification / notes,Qty,Unit,Status,Est. price (PLN),Link / 
 28,Temperature (optional),Thread adapter,Use if the manifold header plug is not G½″.,0,pc,Per manifold,,,
 29,Temperature (optional),Retain the manifold drain,Use a tee or second drain if the pocket occupies the only drain port.,0,set,Per manifold,,,
 30,Reserved,Secondary pump and hydraulic separator,"K9, J10 and J29 are included. Do not buy the pump yet.",0,—,N/A,,,Separate decision with the heating installer.
-31,Excluded,Zigbee on the controller,Rejected. The module uses Wi-Fi on an IoT network without WAN access.,0,—,Do not buy,,,
-32,Future,Downstairs module,"Repeat the upstairs purchases, including the AC board.",0,—,Deferred,,,
 33,Wiring,WAGO 221-415 connector,"Three separate connectors: W1 +5 V (4 wires), W2 GND (5), W3 +3.3 V (4). One wire per port.",3,pc,Purchased,,,13 wire ends with common ground on each relay module and one S0–S2 sensor breakout.
 34,Wiring,WAGO 221-415 mounting holder,Screw to the mounting plate. One holder per five-port connector.,3,pc,To purchase,,,
 35,Wiring,Dupont 1×10 female housing,"2.54 mm pitch. U2: GND, IN1–IN8, VCC.",1,pc,To purchase,,,Leave GND empty if common with GND by JD-VCC. Check continuity and pin order.
