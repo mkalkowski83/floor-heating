@@ -6,9 +6,9 @@
 
 The diagram shows one manifold controller. The downstairs module uses the same circuit. Component references and net names match the shared KiCad project. `ZAW1`–`ZAW8` identify valves 1–8; `POMPA` means pump.
 
-[Two-page A4 assembly guide](manifold-assembly.pdf) · [Shopping list](bom/floor-heating-manifold-phase1.en.xlsx)
+[Three-page A4 assembly guide](manifold-assembly.pdf) · [Shopping list](bom/floor-heating-manifold-phase1.en.xlsx)
 
-<!-- Export from docs/: rsvg-convert -f pdf -w 297mm -h 210mm -o manifold-assembly.pdf manifold-layout.svg manifold-wiring.svg -->
+<!-- Export from docs/: rsvg-convert -f pdf -w 297mm -h 210mm -o manifold-assembly.pdf manifold-layout.svg manifold-wiring.svg manifold-xh.svg -->
 
 ## Layout on the 300 × 200 mm plate
 
@@ -20,6 +20,12 @@ The drawing shows **harness routes, not a drilling template or pin order**. With
 2. Fit the HLK at the top left, white XH output facing the WAGO connectors. Keep the ESP32 on its screw-terminal adapter, antenna at the edge away from copper and wiring. Leave USB accessible. Use the blue XH board below the ESP **only for 1-Wire**, not 5 V distribution.
 3. Orient U2 and U3 with IN headers up and contacts down. Place J2–J9 outside the duct near the actuator cable exit. Keep J11 and RT wiring separate on the right. Identify relay channels by markings, not physical order.
 4. Use separate covered slotted ducts (width × height): **25 × 40 mm** for mains on the left and below U2, **15 × 30 mm** for DC and GPIO above the relays. Trial sizes only: check bend space, cover removal and capacity for eight circuits. Enlarge the enclosure if needed rather than combining routes. Use mounts and ties for DC harnesses and independent strain relief at cable entries.
+
+### Optional USB access from the top
+
+If the XH board obstructs the USB plug, **rotate the ESP32 and its adapter together by 180° in the plane of the plate**, as shown in the lower-right inset. Do not reverse the ESP32 in its socket: its power pins would land on different contacts. GPIO numbers stay the same. Follow the terminal labels, not the side of the adapter.
+
+Before drilling, check clearance for the plug and cable bend at the top wall. The antenna now faces the XH board. Keep copper and wires clear of it, move the XH board if needed and check Wi-Fi reception with the enclosure closed. Disconnect mains and external 5 V before connecting USB.
 
 ## Prototype wiring — phase 1
 
@@ -51,9 +57,19 @@ This uses 16 contacts (4 + 9 + 3) of the 30 purchased. GPIO16/17 may be labelled
 
 ### XH breakout and probes
 
-S0–S2 identify the three connectors on the prototyping board. S0 takes **VDD from W3.4, GND from W2.5 and DQ from GPIO4**. S1 goes to U4 (flow), S2 to U5 (return). Connect like pins in parallel across all three connectors, keeping VDD, GND and DQ separate. Fit one R1 **4.7 kΩ between DQ and VDD** on the board, not one per probe.
+![Header side: S0 to controller, S1 to flow probe U4, S2 to return probe U5 and one shared R1](manifold-xh.svg)
 
-Label the three functions at each header. Match housings and contacts to the actual pitch, pin count and wire size. Populate three contacts per housing, leaving extra positions empty. Do not assume compatibility with the two-pin HLK plug. Without the breakout two separate probe returns would require a sixth GND port.
+Hold the board **with the headers facing you and S0 at the top**. The proposed order from the left at each header is **VDD, DQ, GND**, followed by unused positions. This is a local convention, not XH pin numbering. The solder side is mirrored. Before crimping, check the pitch, position count and wire functions against the probe documentation. Do not rely on colours alone.
+
+| Header | VDD | DQ | GND |
+|---|---|---|---|
+| S0 · controller | W3.4 (+3.3 V) | U1 GPIO4 (D4) | W2.5 |
+| S1 · left, flow | U4 VDD | U4 DQ | U4 GND |
+| S2 · right, return | U5 VDD | U5 DQ | U5 GND |
+
+Connect matching contacts on S0, S1 and S2 in parallel. Use insulated wires at crossings without dots. Fit **one 4.7 kΩ R1 between DQ and VDD** for both probes. Keep the HLK 5 V output off this board. Both probes share W2.5; separate returns would require a sixth GND port.
+
+**Before connecting:** unplug all three harnesses and check continuity along each line across all headers on the bare breakout. Expect about 4.7 kΩ between VDD and DQ and an open circuit from each to GND. Once powered, warm one probe at a time to match its 1-Wire address to flow or return. Swapping plugs does not change the addresses.
 
 ### Loads and checks
 

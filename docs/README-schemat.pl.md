@@ -2,9 +2,9 @@
 
 **Polski** · [English](README-schematic.en.md)
 
-[Montaż i połączenia — 2 strony A4](manifold-assembly.pdf) · [Schemat elektryczny KiCad A3](floor-heating-manifold.pdf) · [Lista zakupów](bom/floor-heating-manifold-phase1.xlsx)
+[Montaż i połączenia — 3 strony A4](manifold-assembly.pdf) · [Schemat elektryczny KiCad A3](floor-heating-manifold.pdf) · [Lista zakupów](bom/floor-heating-manifold-phase1.xlsx)
 
-<!-- Eksport z docs/: rsvg-convert -f pdf -w 297mm -h 210mm -o manifold-assembly.pdf manifold-layout.svg manifold-wiring.svg -->
+<!-- Eksport z docs/: rsvg-convert -f pdf -w 297mm -h 210mm -o manifold-assembly.pdf manifold-layout.svg manifold-wiring.svg manifold-xh.svg -->
 
 Źródło: [`kicad/floor-heating-manifold/floor-heating-manifold.kicad_pro`](kicad/floor-heating-manifold/floor-heating-manifold.kicad_pro). Ten sam układ dotyczy modułu dolnego.
 
@@ -18,6 +18,12 @@ Rysunek pokazuje **trasy wiązek, nie szablon wiercenia ani kolejność pinów**
 2. HLK u góry po lewej, białe wyjście XH w stronę WAGO. ESP32 zostaw w podstawce z zaciskami śrubowymi, anteną przy krawędzi z dala od miedzi i przewodów. Zostaw dostęp do USB. Niebieska płytka XH pod ESP służy **tylko do 1-Wire**, nie do rozdziału 5 V.
 3. U2 i U3 zamontuj wejściami IN do góry, stykami do dołu. Zaciski J2–J9 umieść przy wyjściu przewodów siłowników, poza korytkiem; J11 i przewód RT osobno z prawej. Nie wyznaczaj numeru kanału na podstawie położenia kostki.
 4. Korytka grzebieniowe z pokrywą (szer. × wys.): **25 × 40 mm** na 230 V z lewej i pod U2, **15 × 30 mm** na DC i GPIO nad przekaźnikami. To wymiary do przymiarki, nie gwarancja pojemności. Sprawdź miejsce na łuki, zdjęcie pokrywy i docelowe osiem obwodów. Jeśli brakuje miejsca, powiększ obudowę zamiast łączyć trasy. Podstawki i opaski mocują wiązki DC; przy wejściu kabli zastosuj niezależne odciążenie.
+
+### Wariant z dostępem do USB od góry
+
+Jeśli wtyk USB koliduje z płytką XH, **obróć ESP32 razem z adapterem o 180° w płaszczyźnie płyty**, jak w prawym dolnym rogu rysunku. Nie odwracaj samego modułu w podstawce: piny zasilania trafiłyby na inne styki. Numery GPIO się nie zmieniają. Przewody podłączaj według nadruków, nie według strony adaptera.
+
+Przed wierceniem przymierz wtyk i łuk kabla przy górnej ściance. Antena będzie teraz skierowana ku XH, więc zostaw przy niej wolne miejsce bez przewodów i miedzi. W razie potrzeby przesuń XH i sprawdź zasięg Wi-Fi przy zamkniętej obudowie. Przed podłączeniem USB odłącz zasilanie sieciowe i zewnętrzne 5 V.
 
 ## Połączenia prototypu — faza 1
 
@@ -49,9 +55,19 @@ To 16 styków (4 + 9 + 3) z 30 w zestawie. GPIO16/17 na adapterze mogą być opi
 
 ### Rozgałęźnik XH i sondy
 
-S0–S2 to lokalne oznaczenia trzech złączy na płytce uniwersalnej. S0 przyjmuje **VDD z W3.4, GND z W2.5, DQ z GPIO4**. S1 prowadzi do U4 (zasilanie rozdzielacza), S2 do U5 (powrót). Połącz równolegle trzy oddzielne linie: VDD wszystkich złączy, GND wszystkich złączy i DQ wszystkich złączy. Jeden R1 **4,7 kΩ między DQ a VDD** na płytce, nie po jednym na sondę.
+![Widok od strony gniazd: S0 do sterownika, S1 do sondy zasilania U4, S2 do sondy powrotu U5 i wspólny R1](manifold-xh.svg)
 
-Oznacz te trzy funkcje przy każdym gnieździe. Dobierz wtyki do faktycznego rastra, liczby pozycji i przekroju żył. Obsadzaj po trzy styki, pozostałe zostaw puste. Nie zakładaj zgodności z XH 2P zasilacza. Bez rozgałęźnika dwie osobne masy sond wymagałyby szóstego miejsca GND.
+Ustaw płytkę **gniazdami do siebie, S0 u góry**. Proponowana kolejność od lewej w każdym gnieździe to **VDD, DQ, GND**, dalej puste miejsca. To umowny układ dla tej płytki, nie fabryczna numeracja XH. Przy lutowaniu od spodu uwzględnij lustrzane odbicie. Przed zaciśnięciem styków sprawdź raster, liczbę pozycji i funkcje żył według dokumentacji sond. Nie sugeruj się samym kolorem.
+
+| Złącze | VDD | DQ | GND |
+|---|---|---|---|
+| S0 · sterownik | W3.4 (+3,3 V) | U1 GPIO4 (D4) | W2.5 |
+| S1 · lewa sonda, zasilanie | U4 VDD | U4 DQ | U4 GND |
+| S2 · prawa sonda, powrót | U5 VDD | U5 DQ | U5 GND |
+
+Połącz równolegle odpowiadające sobie styki S0, S1 i S2. Na skrzyżowaniach bez kropki zastosuj izolowane przewody. Wlutuj **jeden R1 4,7 kΩ między DQ i VDD** dla obu sond. Nie podłączaj tu wyjścia 5 V z HLK. W2.5 obsługuje obie sondy; bez rozgałęźnika potrzeba szóstego miejsca GND.
+
+**Kontrola przed podłączeniem:** na samej płytce, z odpiętymi trzema wtykami, sprawdź ciągłość każdej linii między gniazdami. Między VDD i DQ powinno być około 4,7 kΩ, a między GND i każdą z tych linii brak przejścia. Po uruchomieniu przypisz adresy 1-Wire do zasilania i powrotu, ogrzewając kolejno każdą sondę. Sama zamiana wtyków nie zmienia adresów.
 
 ### Odbiorniki i kontrola
 
